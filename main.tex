@@ -1,0 +1,962 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,array}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,caption,microtype,placeins,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Fuglede-Kadison stochastic domination on the Klein four-group and for bi-invariant kernels on S3 and A4},
+  pdfauthor={Yitzchak Shmalo}}
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Bern}{\operatorname{Bern}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\detFK}{\Delta_{\mathrm{FK}}}
+\title{Fuglede--Kadison stochastic domination on the Klein four-group and for bi-invariant kernels on the symmetric group of order six and alternating group of order twelve}
+\author{Yitzchak Shmalo\\
+  Einstein Institute of Mathematics\\
+  The Hebrew University of Jerusalem\\
+  Israel\\
+  \texttt{yspennstate@gmail.com}}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Lyons's Fuglede--Kadison stochastic domination conjecture for every
+invariant determinantal probability measure on the Klein four-group. This
+completes the conjecture for all finite groups of order at most four as well as
+every countable group extension with a Klein four-group torsion kernel and an
+invariant quotient order. Our proof compares the Klein four-group law against
+three cyclic order-four laws sharing the same spectrum, disposing of one
+hundred sixty-six of all one hundred sixty-eight upsets in one step, and
+resolves the unique remaining upset orbit via a zero-calculus three-term
+polynomial identity verified in Lean~4.33.1 over the real numbers. We also
+prove both domination inequalities for every bi-invariant determinantal kernel
+on the symmetric group of order six and the alternating group of order twelve
+via diagonal-unitary character balancing and coset decoupling, and identify the
+exact obstruction preventing naive single-step balancing on the dihedral and
+quaternion groups of order eight.
+\end{abstract}
+
+\noindent\textbf{MSC 2020.} 60G55, 46L10, 20C15.\\
+\noindent\textbf{Keywords.} Determinantal point processes; Fuglede--Kadison
+determinant; stochastic domination; Klein four-group; finite nonabelian groups.
+
+\section{Introduction}\label{sec:intro}
+We prove that every invariant determinantal probability measure on the Klein
+four-group $V_4 = \mathbb{Z}_2 \times \mathbb{Z}_2$ satisfies both the lower
+and upper Fuglede--Kadison stochastic domination inequalities conjectured by
+Lyons \cite[Conjecture~5.7]{Lyons2014}, and we establish the same
+two-sided sandwich for every bi-invariant (central) determinantal kernel on the
+nonabelian symmetric group $S_3$ of order six and alternating group $A_4$ of
+order twelve.
+
+Throughout, $A^*$ denotes the conjugate transpose (adjoint) of a matrix $A$.
+Let $\Gamma$ be a countable discrete group and let $Q$ be a left-$\Gamma$-invariant
+Hermitian contraction on $\ell^2(\Gamma)$ with $0 \le Q \le I$ in the Loewner
+order. Let $P_Q$ denote the determinantal probability measure on
+$\{0, 1\}^\Gamma$ with kernel $Q$ \cite{Macchi1975,Lyons2003}, let $\Pp$ denote generic probability, and
+let $\detFK(Q) = \exp(\tau(\log Q))$ denote the Fuglede--Kadison determinant \cite{FugledeKadison1952} in
+the group von Neumann algebra $\mathcal{L}(\Gamma)$ (where $\detFK(Q) = 0$ if
+$\tau(\log Q) = -\infty$; on a finite group $G$ of order $n$, $\detFK(Q) =
+(\det Q)^{1/n}$). Extending the $\mathbb{Z}^d$ domination theorem of Lyons and Steif \cite{LyonsSteif2003} (restated in \cite[Theorem~5.2]{Lyons2014}), Lyons \cite[Conjecture~5.7]{Lyons2014} conjectures that for
+every countable group $\Gamma$ and every $\Gamma$-invariant contraction
+$0 \le Q \le I$,
+\begin{equation}\label{eq:lyons_sandwich}
+  \Bern\bigl(\detFK(Q)\bigr)^{\otimes \Gamma}
+  \;\preceq_{\mathrm{st}}\; P_Q \;\preceq_{\mathrm{st}}\;
+  \Bern\bigl(1 - \detFK(I - Q)\bigr)^{\otimes \Gamma},
+\end{equation}
+where $\preceq_{\mathrm{st}}$ denotes stochastic domination on $\{0, 1\}^\Gamma$
+over all monotone increasing events (upsets $\mathcal{U} \subseteq \{0, 1\}^\Gamma$),
+characterized by the existence of a monotone coupling via Strassen's theorem \cite{Strassen1965}.
+On a finite group $G$ both bounds are attained: the event $X = G$ has probability
+$\det Q = \detFK(Q)^{|G|}$ under both $P_Q$ and the lower bound, and the event
+$X = \emptyset$ has probability $\det(I - Q)$ under both $P_Q$ and the upper
+bound, so neither parameter can be improved. What is open is the domination itself.
+
+The proof on $V_4$ runs as follows. Every determinantal law on four
+vertices that is invariant under a group of order four, with a fixed spectrum
+$(a, b, c, d)$ assigns identical probabilities to subsets of sizes $0, 1, 3, 4$,
+differing only on the six subsets of size two, which partition into three
+perfect matchings $E_1, E_2, E_3$ of the complete graph $K_4$. On $V_4$, the
+three matching weights obey a linear order $w_1 \le w_2 \le w_3$, whereas each
+of the three cyclic $\mathbb{Z}_4$ laws on the same four vertices merges two of
+those weights into their midpoint. Comparing $P_Q$ for $V_4$-invariant $Q$ against those three
+cyclic laws settles every upset except the unique orbit that includes both
+edges of the lightest matching $E_1$, one edge of $E_2$, and no edge of $E_3$.
+On that single upset, the four-variable probability decomposes algebraically
+into three manifestly nonnegative terms without calculus.
+
+\paragraph{Main theorems.}
+Our first theorem resolves Lyons's conjecture \cite[Conjecture~5.7]{Lyons2014}
+for $V_4$ and hence for every finite group of order at most four.
+
+\begin{theorem}\label{thm:v4}
+Let $Q$ be any $V_4$-invariant Hermitian contraction $0 \le Q \le I$ on
+$\ell^2(V_4)$, and set $p = \detFK(Q) = (\det Q)^{1/4}$. Then both stochastic
+domination inequalities in equation~\eqref{eq:lyons_sandwich} hold:
+\begin{equation}\label{eq:v4_sandwich}
+  \Bern(p)^{\otimes V_4} \;\preceq_{\mathrm{st}}\; P_Q
+  \;\preceq_{\mathrm{st}}\; \Bern\bigl(1 - \detFK(I - Q)\bigr)^{\otimes V_4}.
+\end{equation}
+Consequently, equation~\eqref{eq:lyons_sandwich} holds for every finite group
+of order at most four, namely $\{1\}, \mathbb{Z}_2, \mathbb{Z}_3, \mathbb{Z}_4$,
+and $V_4$.
+\end{theorem}
+
+Theorem~\ref{thm:v4} shows that no $V_4$-invariant
+determinantal law on four binary sites can fall below independent
+Bernoulli percolation of density $(\det Q)^{1/4}$ on any increasing event.
+In other words, all such laws with the same spectrum agree except on the three
+perfect matchings of the four sites, so the comparison with independent coins
+comes down to three numbers, and these can be compared with the cyclic laws on
+the same four sites, for which the conjecture is already known. That
+comparison settles $166$ of the $168$ upsets; the remaining two form one orbit
+with a common probability, and for them the comparison is a polynomial
+inequality in the four eigenvalues.
+
+\begin{example}\label{ex:v4_concrete}
+Let $H_4$ be the normalized $4 \times 4$ Walsh--Hadamard matrix with columns
+ordered by the characters $(\chi_0, \chi_2, \chi_1, \chi_3)$, where
+$\chi_k(g) = (-1)^{\langle k, g \rangle}$ in binary on $V_4 = \{0, 1, 2, 3\}$,
+and consider the $V_4$-invariant kernel $Q = H_4 \diag(1, 1/2, 1/4, 1/8) H_4^*$
+(assigning eigenvalue $1$ to $\chi_0$ and $1/2$ to $\chi_2$ together with $1/4$
+on $\chi_1$ and $1/8$ on $\chi_3$).
+Its layer-$2$ matching weights are $w_1 = 5/128$ on $E_1 = \{\{0, 1\}, \{2, 3\}\}$
+and $w_2 = 3/32$ on $E_2 = \{\{0, 2\}, \{1, 3\}\}$ as well as $w_3 = 7/64$ on
+$E_3 = \{\{0, 3\}, \{1, 2\}\}$,
+and its Fuglede--Kadison determinant is $p = (1/64)^{1/4} = 2^{-3/2}$ ($0.3536$
+rounded to four decimal places). On the remaining upset orbit $\mathcal{U}_*$
+of Section~\ref{sec:v4}, direct substitution into equation~\eqref{eq:F_ustar}
+gives $P_Q(\mathcal{U}_*) = 184/512 = 23/64$ ($0.3594$ rounded to four decimal
+places, exact value $0.359375$), strictly exceeding
+$\Bern(p)^{\otimes 4}(\mathcal{U}_*) = 3p^2 - 2p^3 = 3/8 - \sqrt{2}/16$
+($0.2866$ rounded to four decimal places).
+\end{example}
+
+Combining Theorem~\ref{thm:v4} with coset-block factorization and the
+quotient-order extension theorem for countable groups \cite[Theorem~B]{Shmalo2026} yields
+an immediate infinite-group corollary.
+
+\begin{corollary}\label{cor:extensions}
+The stochastic domination sandwich of equation~\eqref{eq:lyons_sandwich} holds
+for every kernel supported on cosets of a subgroup isomorphic to $V_4$ inside
+any countable group $\Gamma$, and for every countable group $\Gamma$ possessing
+a subgroup $H \cong V_4$ such that $\Gamma / H$ admits a $\Gamma$-invariant
+linear order; in particular, it holds on $\mathbb{Z}^k \times V_4$ and
+$F_k \times V_4$ for every integer $k \ge 1$.
+\end{corollary}
+
+Our second theorem proves nonabelian finite-group classes beyond the exchangeable case of~\cite{Shmalo2026} for
+equation~\eqref{eq:lyons_sandwich} via diagonal-unitary character balancing and
+normal-subgroup coset decoupling.
+
+\begin{theorem}\label{thm:nonabelian}
+Let $G$ be either the symmetric group $S_3$ of order $6$ or the alternating
+group $A_4$ of order $12$, and let $0 \le Q \le I$ be any bi-invariant
+(central) Hermitian contraction in $\mathcal{L}(G)$. Then both stochastic
+domination inequalities in equation~\eqref{eq:lyons_sandwich} hold for $P_Q$.
+\end{theorem}
+
+In other words, when the kernel commutes with every element of $S_3$ or $A_4$, no
+increasing event receives less mass under $P_Q$ than under independent coins
+of density $\detFK(Q)$, or more than under independent coins of density
+$1 - \detFK(I - Q)$. For the lower bound the proof moves the spectrum of $Q$
+toward its geometric mean through steps that respect the characters of $G$,
+none of which raises the probability of an increasing event; the upper bound
+follows by applying the lower bound to $I - Q$.
+
+\paragraph{Literature context and organization.}
+Determinantal point processes originated in Macchi's coincidence formalism
+\cite{Macchi1975} and sit within the broader theory of negative dependence
+\cite{Pemantle2000}. Lyons \cite{Lyons2003,Lyons2014} proved that $P_Q$ is negatively associated,
+obeys operator monotonicity ($Q_1 \le Q_2 \implies P_{Q_1} \preceq_{\mathrm{st}}
+P_{Q_2}$ \cite[Theorem~2.9]{Lyons2014}), and satisfies complement duality
+$P_{I - Q}(X) = P_Q(\Gamma \setminus X)$, which follows from \cite[eq.~(8.1)]{Lyons2003} (see also \cite[eq.~(2.8)]{Lyons2014}). Hough,
+Krishnapur, Peres, and Vir\'ag \cite[Theorem~7]{HKPV2006} showed that the total
+particle count $|X|$ has the law of a sum of independent Bernoulli variables
+with parameters equal to the eigenvalues of $Q$. Prior work \cite{Shmalo2026} (DOI~\texttt{10.5281/zenodo.24462304})
+characterized amenability via Fuglede--Kadison density optimality and proved
+equation~\eqref{eq:lyons_sandwich} for all left-orderable groups, coset-block
+kernels, and quotient-order extensions $\Gamma$ of a subgroup $H$ satisfying
+equation~\eqref{eq:lyons_sandwich} whenever $\Gamma/H$ admits a
+$\Gamma$-invariant linear order \cite[Theorem~B]{Shmalo2026}; on finite groups, \cite{Shmalo2026} treated
+exchangeable kernels and cyclic $\mathbb{Z}_4$. For completeness, Section~\ref{sec:prelim}
+includes a self-contained proof for all $\mathbb{Z}_3$-invariant Hermitian kernels
+(including complex circulant kernels with distinct conjugate-pair eigenvalues)
+and for cyclic $\mathbb{Z}_4$. Finite groups contain torsion and are never
+left-orderable, leaving $V_4$, cyclic groups $\mathbb{Z}_n$ for $n \ge 5$, and
+nonabelian finite groups open.
+
+The remainder of the paper is organized as shown in Table~\ref{tab:roadmap},
+which maps each section, what it proves, and its dependencies.
+Appendix~\ref{app:notation} lists all symbols with their sections of first appearance.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+Section & What it proves & Uses \\
+\midrule
+Section~\ref{sec:intro} & Main theorems (Theorems~\ref{thm:v4}--\ref{thm:nonabelian}), Corollary~\ref{cor:extensions}, Example~\ref{ex:v4_concrete}, and context \cite{Lyons2003,LyonsSteif2003,Lyons2014,HKPV2006,Shmalo2026}. & --- \\
+Section~\ref{sec:prelim} & Determinantal laws, complement duality, character shifts, and self-contained $\mathbb{Z}_4$ balancing (Proposition~\ref{prop:z4}). & Section~\ref{sec:intro} \\
+Section~\ref{sec:v4} & Complete proof of Theorem~\ref{thm:v4} for $V_4$ via cyclic comparison and exact three-term identities. & Section~\ref{sec:prelim} \\
+Section~\ref{sec:nonabelian} & Complete proof of Theorem~\ref{thm:nonabelian} for bi-invariant $S_3$ and $A_4$, plus a remark on $D_8$ and $Q_8$. & Section~\ref{sec:prelim} \\
+Section~\ref{sec:lean_lp} & Lean~4.33.1 kernel verification of fourteen real theorems and LP checks on $\mathbb{Z}_5$ and non-central $S_3$. & Sections~\ref{sec:v4}--\ref{sec:nonabelian} \\
+Section~\ref{sec:discussion} & Remaining open problems on $\mathbb{Z}_5$, full non-central $S_3, D_8$ and $Q_8$, and general finite groups. & Sections~\ref{sec:intro}--\ref{sec:lean_lp} \\
+Appendix~\ref{app:notation} & Complete glossary of symbols with first-appearance sections. & All sections \\
+\bottomrule
+\end{tabularx}
+\caption{Logical map of the paper showing the self-contained $\mathbb{Z}_4$
+balancing foundation, the $V_4$ theorem, the bi-invariant nonabelian $S_3$ and
+$A_4$ theorems, and the Lean~4.33.1 and linear-programming checks.}
+\label{tab:roadmap}
+\end{table}
+
+\section{Preliminaries and self-contained cyclic balancing}\label{sec:prelim}
+Let $G$ be a finite group of order $n$ with elements $g \in G$. For a Hermitian
+contraction $0 \le Q \le I$ on $\ell^2(G)$, the determinantal probability
+measure $P_Q$ on $\{0, 1\}^G$ is uniquely determined by its inclusion
+probabilities $P_Q(S \subseteq X) = \det(Q_{S, S})$ for every subset
+$S \subseteq G$, and hence by inclusion--exclusion
+\begin{equation}\label{eq:inc_exc}
+  P_Q(X = S) = \sum_{T \supseteq S} (-1)^{|T \setminus S|} \det(Q_{T, T}).
+\end{equation}
+We use three standard structural properties in the proofs:
+\begin{enumerate}
+  \item \emph{Complement duality}, which follows from \cite[eq.~(8.1)]{Lyons2003} and \cite[eq.~(2.8)]{Lyons2014}: the complement
+  configuration $G \setminus X$ has law $P_{I - Q}$, and $I - Q$ is $G$-invariant
+  (respectively bi-invariant) whenever $Q$ is. Since taking complements swaps
+  upsets and downsets, proving the lower bound in
+  equation~\eqref{eq:lyons_sandwich} for every $Q$ in a class immediately proves
+  the upper bound for every $Q$ in that class.
+  \item \emph{Diagonal unitary invariance}: for every diagonal unitary matrix
+  $D = \diag(u_g)_{g \in G}$ with $|u_g| = 1$, every principal minor satisfies
+  $\det((D Q D^*)_{S, S}) = \det(Q_{S, S})$, so $P_{D Q D^*} = P_Q$ identically
+  as measures on $\{0, 1\}^G$.
+  \item \emph{Spectral mixture decomposition} \cite[Theorem~7]{HKPV2006}: if
+  $Q = \sum_{j = 1}^m \lambda_j \Pi_j + R$ where $\Pi_1, \dots, \Pi_m$ are
+  mutually orthogonal rank-one projections orthogonal to a contraction
+  $0 \le R \le I$, then $P_Q$ is the mixture of the determinantal probability measures
+  $\nu_I := P_{\sum_{j \in I} \Pi_j + R}$ over subsets $I \subseteq \{1, \dots, m\}$
+  weighted by independent $\Bern(\lambda_j)$ indicators. Indeed, decomposing $R$ into its orthogonal rank-one eigenprojections
+  (all orthogonal to $\Pi_1, \dots, \Pi_m$), applying \cite[Theorem~7]{HKPV2006}
+  to the full spectral decomposition of $Q$, and conditioning on the independent
+  $\Bern(\lambda_1), \dots, \Bern(\lambda_m)$ indicators leaves the remaining
+  independent spectral mixture of $R$, whose determinantal law is
+  $P_{\sum_{j \in I} \Pi_j + R}$. Moreover, if
+  $I \subseteq J$, then $\sum_{j \in I} \Pi_j + R \le \sum_{j \in J} \Pi_j + R$
+  in Loewner order, so $\nu_I \preceq_{\mathrm{st}} \nu_J$ by operator monotonicity
+  \cite[Theorem~2.9]{Lyons2014}.
+\end{enumerate}
+
+We next record the elementary Poisson--binomial domination lemma for $n \le 4$
+and a self-contained proof for cyclic $\mathbb{Z}_4$.
+
+\begin{lemma}\label{lem:pb_n3}
+For all $a, b, c \in [0, 1]$ and $r = \sqrt{ab}$, the independent Bernoulli sum
+$Y = \Bern(a) + \Bern(b) + \Bern(c)$ stochastically dominates
+$\widetilde{Y} = \Bern(r) + \Bern(r) + \Bern(c)$. Iterating pairwise balancing
+gives $\Bern(\lambda_0) + \Bern(\lambda_1) + \Bern(\lambda_2)
+\succeq_{\mathrm{st}} \Bin(3, (\lambda_0\lambda_1\lambda_2)^{1/3})$ for all
+$\lambda_0, \lambda_1, \lambda_2 \in [0, 1]$. Likewise, every exchangeable
+determinantal law $P_Q$ on $n \in \{2, 3, 4\}$ vertices with eigenvalues
+$\lambda_1, \dots, \lambda_n \in [0, 1]$ satisfies
+$P_Q \succeq_{\mathrm{st}} \Bern((\prod_{j=1}^n \lambda_j)^{1/n})^{\otimes n}$.
+\end{lemma}
+\begin{proof}
+Because $a b = r^2$, direct expansion gives
+\begin{align*}
+  \Pp(Y \ge 1) - \Pp(\widetilde{Y} \ge 1) &= (a + b - 2r)(1 - c) \ge 0,\\
+  \Pp(Y \ge 2) - \Pp(\widetilde{Y} \ge 2) &= (a + b - 2r)c \ge 0,
+\end{align*}
+and $\Pp(Y \ge 3) = abc = r^2 c = \Pp(\widetilde{Y} \ge 3)$, since
+$a + b - 2r = (\sqrt{a} - \sqrt{b})^2 \ge 0$. Iterating pairwise geometric
+balancing between the largest and smallest parameters converges to the equal
+triple without increasing any tail probability: in logarithms, each step
+replaces the largest and smallest values by their mean, which keeps the sum
+and lowers the sum of squares by half the square of the current spread, so the
+spread tends to $0$ and the parameters converge to their geometric mean; the
+tail probabilities are continuous in the parameters and non-increasing at each
+step. If some parameter
+is $0$, then $r = 0$ and there is nothing to prove. The same pairwise expansion
+applies to $n = 2$ and $n = 4$: for $n = 4$, replacing $(a, b)$ by $(r, r)$
+changes $\Pp(|X| \ge k)$ by $(a + b - 2r)(1 - c)(1 - d), (a + b - 2r)(c + d - 2cd), (a + b - 2r)cd$, and $0$ for $k = 1, 2, 3, 4$,
+all nonnegative on $[0, 1]^4$. Since an exchangeable law on $\{0, 1\}^n$ is
+uniform on each cardinality layer, a monotone coupling of $|X|$ lifts via a
+uniform random permutation to a monotone coupling on $\{0, 1\}^n$. In particular,
+for any $\mathbb{Z}_3$-invariant Hermitian contraction $0 \le Q \le I$ on
+$\ell^2(\mathbb{Z}_3)$ (including complex circulant kernels with distinct
+eigenvalues $\lambda_1 \ne \lambda_2$), cyclic shift invariance implies that all
+three singleton probabilities $P_Q(\{i\})$ coincide and all three pair
+probabilities $P_Q(\{i, j\})$ coincide, so $P_Q$ is exchangeable on $\{0, 1\}^3$
+and satisfies equation~\eqref{eq:lyons_sandwich} by the $n = 3$ case together
+with complement duality.
+\end{proof}
+
+\begin{proposition}[Cyclic $\mathbb{Z}_4$ balancing]\label{prop:z4}
+Every $\mathbb{Z}_4$-invariant Hermitian contraction $0 \le Q \le I$ on
+$\ell^2(\mathbb{Z}_4)$ satisfies equation~\eqref{eq:lyons_sandwich}.
+\end{proposition}
+\begin{proof}
+In the discrete Fourier basis $F_4$ with entries $(F_4)_{jk} = i^{jk}/2$,
+write $Q = F_4 \diag(\lambda_0, \lambda_1, \lambda_2, \lambda_3) F_4^*$ with
+$\lambda_k \in [0, 1]$ and $p = (\lambda_0\lambda_1\lambda_2\lambda_3)^{1/4}$.
+Let $D_{\mathrm{alt}} = \diag(1, -1, 1, -1)$, which is diagonal unitary and
+conjugates $Q$ by shifting Fourier indices by $2 \pmod 4$. Hold $\lambda_1,
+\lambda_3$ fixed, write $r = \sqrt{\lambda_0\lambda_2}$, and expand $P_Q$ as a
+mixture over the two opposite Fourier modes $\{0, 2\}$ above
+$R = \lambda_1 v_1 v_1^* + \lambda_3 v_3 v_3^*$. Because $D_{\mathrm{alt}} v_0 = v_2$, $D_{\mathrm{alt}} v_1 = v_3$,
+$D_{\mathrm{alt}} v_3 = v_1$, $v_2$ is real, and $v_3 = \overline{v_1}$,
+conjugating by $D_{\mathrm{alt}}$ satisfies
+$D_{\mathrm{alt}}(v_0 v_0^* + R) D_{\mathrm{alt}}^* = v_2 v_2^* + R^{\top}
+= (v_2 v_2^* + R)^{\top}$. Since both diagonal unitary conjugation and
+transposition preserve every principal minor of a Hermitian matrix,
+$\nu_{10} = P_{v_0 v_0^* + R}$ and $\nu_{01} = P_{v_2 v_2^* + R}$ coincide
+identically on all sixteen subsets.
+Since $(1 - \lambda_0)(1 - \lambda_2) - (1 - r)^2 = -(\lambda_0 + \lambda_2 - 2r)$
+and $\lambda_0(1 - \lambda_2) + (1 - \lambda_0)\lambda_2 - 2r(1 - r) =
++(\lambda_0 + \lambda_2 - 2r)$ while $\lambda_0\lambda_2 = r^2$, setting
+$Q_{\mathrm{bal}} = F_4 \diag(r, \lambda_1, r, \lambda_3) F_4^*$ gives
+\begin{equation}\label{eq:z4_bal_id}
+  P_Q - P_{Q_{\mathrm{bal}}} = (\sqrt{\lambda_0} - \sqrt{\lambda_2})^2
+  (\nu_{10} - \nu_{00}).
+\end{equation}
+Since $\nu_{10} \succeq_{\mathrm{st}} \nu_{00}$ by operator monotonicity, the signed
+measure $P_Q - P_{Q_{\mathrm{bal}}}$ is nonnegative on every upset and
+$P_Q \succeq_{\mathrm{st}} P_{Q_{\mathrm{bal}}}$. Holding $\lambda_0 = \lambda_2 = r$ fixed, $D_{\mathrm{alt}}$ fixes
+$R' = r(v_0 v_0^* + v_2 v_2^*)$ identically and swaps $v_1 v_1^* \leftrightarrow
+v_3 v_3^*$, so repeating the same balancing step on $(\lambda_1, \lambda_3) \to (s, s)$
+with $s = \sqrt{\lambda_1\lambda_3}$ produces $F_4 \diag(r, s, r, s) F_4^*$, whose
+entries between even sites $\{0, 2\}$ and odd sites $\{1, 3\}$ vanish
+identically since $(r + is - r - is)/4 = 0$. It therefore splits into two
+independent $\mathbb{Z}_2$ blocks of spectrum $(r, s)$, each dominating
+$\Bern(\sqrt{rs})^{\otimes 2} = \Bern(p)^{\otimes 2}$ by Lemma~\ref{lem:pb_n3}.
+Complement duality gives the upper inequality.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:v4} for the Klein four-group}\label{sec:v4}
+We now prove Theorem~\ref{thm:v4}. The argument proceeds in three elementary
+steps: we first use group automorphisms and diagonal unitaries to order the
+four eigenvalues, then compare $P_Q$ against three cyclic $\mathbb{Z}_4$ laws
+to settle $166$ of all $168$ upsets at once, and finally decompose the unique
+remaining upset polynomial into three manifestly nonnegative algebraic terms.
+
+\begin{proof}[Proof of Theorem~\ref{thm:v4}]
+We first reduce to ordered eigenvalues, then settle $166$ of the $168$ upsets
+by comparison with three cyclic $\mathbb{Z}_4$ laws, and finally verify the
+remaining upset orbit directly by exact algebraic factorization. Because
+complement duality replaces $Q$ by $I - Q$ and swaps upsets with downsets, we need only prove the lower inequality $P_Q \succeq_{\mathrm{st}}
+\Bern(p)^{\otimes V_4}$. Let $H_4$ be the normalized $4 \times 4$
+Walsh--Hadamard character table of $V_4 = \{0, 1, 2, 3\}$ (with bitwise
+exclusive-or as group law) with columns ordered by the characters
+$(\chi_0, \chi_2, \chi_1, \chi_3)$, where $\chi_k(g) = (-1)^{\langle k, g \rangle}$
+in binary, so that $Q = H_4 \diag(a, b, c, d) H_4^*$ places eigenvalue $a$ on
+$\chi_0$ and $b$ on $\chi_2$ together with $c$ on $\chi_1$ and $d$ on $\chi_3$, with
+$a, b, c, d \in [0, 1]$ and $p = (abcd)^{1/4}$.
+
+\emph{Step 1: Reduction to ordered eigenvalues.}
+Let $\Aut(V_4) \cong S_3$ denote the automorphism group of $V_4$. It acts by
+vertex permutations, sending upsets bijectively to upsets and realizing all six
+permutations of the three nontrivial characters. Diagonal unitary conjugations
+$D_\chi = \diag(\chi(g))_{g \in V_4}$ preserve $P_Q$ identically and translate
+characters by $\chi \in V_4^\wedge$. Together they generate the full symmetric
+group $\operatorname{AGL}(2, 2) \cong S_4$ acting on $(a, b, c, d)$, since
+$V_4^\wedge$ acts transitively on all four characters and $\Aut(V_4) \cong S_3$
+permutes the three nontrivial characters. Because every permutation of the four eigenvalues is realized by a vertex relabeling and diagonal unitary conjugation, we may order the eigenvalues so that
+\[
+  1 \ge a \ge b \ge c \ge d \ge 0.
+\]
+
+\emph{Step 2: Exact matching weights and cyclic comparison ($166/168$ upsets).}
+Evaluating equation~\eqref{eq:inc_exc} for $Q = H_4 \diag(a, b, c, d) H_4^*$
+shows that on layers $|S| \in \{0, 1, 3, 4\}$, the probability $P_Q(S)$ is
+completely symmetric in $(a, b, c, d)$ and coincides identically with every
+cyclic $\mathbb{Z}_4$ law having spectrum $(a, b, c, d)$:
+\begin{align*}
+  P_Q(\emptyset) &= (1 - a)(1 - b)(1 - c)(1 - d),\\
+  P_Q(\{i\}) &= \tfrac{1}{4}(e_1 - 2e_2 + 3e_3 - 4e_4),\\
+  P_Q(V_4 \setminus \{i\}) &= \tfrac{1}{4}(e_3 - 4e_4),\\
+  P_Q(V_4) &= abcd,
+\end{align*}
+where $e_k$ is the $k$-th elementary symmetric polynomial in $(a, b, c, d)$.
+On layer $|S| = 2$, the six pairs partition into three perfect matchings
+$E_1 = \{\{0, 1\}, \{2, 3\}\}$ and $E_2 = \{\{0, 2\}, \{1, 3\}\}$ and
+$E_3 = \{\{0, 3\}, \{1, 2\}\}$, with exact weights
+\begin{align*}
+  w_1 &= \frac{(2ab - a - b)(2cd - c - d)}{4},\\
+  w_2 &= \frac{(2ac - a - c)(2bd - b - d)}{4},\\
+  w_3 &= \frac{(2ad - a - d)(2bc - b - c)}{4}.
+\end{align*}
+Direct polynomial subtraction yields the exact differences
+\begin{equation}\label{eq:matching_diffs}
+\begin{split}
+  w_2 - w_1 &= \frac{(a - d)(b - c)}{4}, \qquad
+  w_3 - w_2 = \frac{(a - b)(c - d)}{4},\\
+  w_3 - w_1 &= \frac{(a - c)(b - d)}{4},
+\end{split}
+\end{equation}
+so $w_1 \le w_2 \le w_3$, as illustrated in Figure~\ref{fig:v4}(b).
+
+Consider the three cyclic $\mathbb{Z}_4$-invariant laws $\mathbb{Z}_4^{(1)},
+\mathbb{Z}_4^{(2)}, \mathbb{Z}_4^{(3)}$ placed on $\{0, 1, 2, 3\}$ with
+diagonal matchings $E_1, E_2, E_3$ and opposite eigenvalue pairs
+$(\{a, b\}, \{c, d\}), (\{a, c\}, \{b, d\})$, and $(\{a, d\}, \{b, c\})$,
+respectively. Direct evaluation of equation~\eqref{eq:inc_exc} confirms that
+all three cyclic laws agree identically with $P_Q$ on layers $0, 1, 3, 4$,
+while on layer $2$ each replaces its two non-diagonal matching weights by their
+arithmetic mean:
+\begin{align*}
+  \mathbb{Z}_4^{(1)} &: \Bigl(w_1,\; \tfrac{w_2 + w_3}{2},\; \tfrac{w_2 + w_3}{2}\Bigr),\\
+  \mathbb{Z}_4^{(2)} &: \Bigl(\tfrac{w_1 + w_3}{2},\; w_2,\; \tfrac{w_1 + w_3}{2}\Bigr),\\
+  \mathbb{Z}_4^{(3)} &: \Bigl(\tfrac{w_1 + w_2}{2},\; \tfrac{w_1 + w_2}{2},\; w_3\Bigr).
+\end{align*}
+Let $\mathcal{U} \subseteq \{0, 1\}^4$ be any upset, and let
+$m_k = |\mathcal{U} \cap E_k| \in \{0, 1, 2\}$ count the edges of $E_k$ in
+$\mathcal{U}$. Substituting equation~\eqref{eq:matching_diffs} gives
+\begin{align*}
+  P_Q(\mathcal{U}) - P_{\mathbb{Z}_4^{(1)}}(\mathcal{U})
+  &= \frac{1}{8}(m_3 - m_2)(a - b)(c - d),\\
+  P_Q(\mathcal{U}) - P_{\mathbb{Z}_4^{(2)}}(\mathcal{U})
+  &= \frac{1}{8}(m_3 - m_1)(a - c)(b - d),\\
+  P_Q(\mathcal{U}) - P_{\mathbb{Z}_4^{(3)}}(\mathcal{U})
+  &= \frac{1}{8}(m_2 - m_1)(a - d)(b - c).
+\end{align*}
+By Proposition~\ref{prop:z4}, each cyclic law dominates $\Bern(p)^{\otimes 4}$.
+Hence $P_Q(\mathcal{U}) \ge \Bern(p)^{\otimes 4}(\mathcal{U})$ immediately
+whenever $m_2 \le m_3$ or $m_1 \le m_3$ or $m_1 \le m_2$.
+
+The unique triple $(m_1, m_2, m_3) \in \{0, 1, 2\}^3$ violating all three
+inequalities satisfies $m_1 > m_2 > m_3$, forcing $(m_1, m_2, m_3) = (2, 1, 0)$.
+Because $m_1 = 2$ puts both $\{0, 1\}$ and $\{2, 3\}$ into $\mathcal{U}$, every
+three-element subset and $V_4$ itself must belong to $\mathcal{U}$; because
+$m_3 = 0$ excludes both $\{0, 3\}$ and $\{1, 2\}$, no singleton or $\emptyset$
+can belong to $\mathcal{U}$. Thus, of the $M(4) = 168$ upsets of $\{0, 1\}^4$ (the Dedekind number
+$M(n)$ counts the upsets of $\{0, 1\}^n$), only two remain, differing only in which edge of $E_2$ is
+included, and both share the exact probability polynomial
+\begin{equation}\label{eq:F_ustar}
+\begin{split}
+  F(a, b, c, d) := P_Q(\mathcal{U}_*)
+  &= \frac{ab + cd}{4} + \frac{ac + bd}{2} + \frac{3(ad + bc)}{4}\\
+  &\quad - \frac{abc + abd + acd + bcd}{2},
+\end{split}
+\end{equation}
+whereas $\Bern(p)^{\otimes 4}(\mathcal{U}_*) = 3p^2(1 - p)^2 + 4p^3(1 - p) + p^4
+= 3p^2 - 2p^3$.
+
+\emph{Step 3: Exact three-term positivity for $F(a, b, c, d) \ge 3p^2 - 2p^3$.}
+If $d = 0$, then $p = 0$ and equation~\eqref{eq:F_ustar} rearranges as
+\[
+  F(a, b, c, 0) = \frac{1}{4}ab + \frac{1}{2}ac(1 - b) + \frac{3}{4}bc \ge 0.
+\]
+Assume now $0 < d \le c \le b \le a \le 1$. For all $r, s \in [0, 1]$ with
+$rs = p$, direct polynomial expansion verifies the two-pair endpoint identity
+\begin{equation}\label{eq:two_pair_id}
+  F(r^2, r^2, s^2, s^2) - (3p^2 - 2p^3)
+  = \frac{1}{4}(r - s)^2\bigl(r(1 - s) + s(1 - r)\bigr)(r + s + 2rs) \ge 0.
+\end{equation}
+Note that $b + c - 2bc = b(1 - c) + c(1 - b) \ge 0$ for $b, c \in [0, 1]$. We split into two exhaustive cases comparing $ad$ against $bc$, as shown in
+Figure~\ref{fig:v4}(a).
+
+\emph{Case 1: $ad \le bc$.} Set $d' = ad / b$, so $d \le d' \le c$ and
+$b d' = ad$. Define $r = \sqrt{b} \in (0, 1]$ and $s = (cd')^{1/4} \in (0, 1]$,
+so that $rs = (b^2 c d')^{1/4} = (abcd)^{1/4} = p$. Direct expansion yields two
+nonnegative algebraic steps:
+\begin{align}
+  4b\bigl(F(a, b, c, d) - F(b, b, c, d')\bigr)
+  &= (a - b)\bigl[(b - d)(b + c - 2bc)\notag\\
+  &\qquad\qquad + b(c - d)\bigr] \ge 0,
+  \label{eq:case1_s1}\\
+  F(b, b, c, d') - F(r^2, r^2, s^2, s^2)
+  &= \frac{b(5 - 2b)}{4}\bigl(\sqrt{c} - \sqrt{d'}\bigr)^2 \ge 0.
+  \label{eq:case1_s2}
+\end{align}
+Adding equation~\eqref{eq:case1_s1} divided by $4b$, equation~\eqref{eq:case1_s2},
+and equation~\eqref{eq:two_pair_id} yields $F(a, b, c, d) \ge 3p^2 - 2p^3$.
+
+\emph{Case 2: $ad \ge bc$.} Set $a' = ad / c$, so $b \le a' \le a$ and
+$c a' = ad$. Define $s = \sqrt{c} \in (0, 1]$ and $r = (a' b)^{1/4} \in (0, 1]$,
+so that $rs = (a' b c^2)^{1/4} = (abcd)^{1/4} = p$. Direct expansion gives
+\begin{align}
+  4c\bigl(F(a, b, c, d) - F(a', b, c, c)\bigr)
+  &= (c - d)\bigl[(a - c)(b + c - 2bc)\notag\\
+  &\qquad\qquad + c(a - b)\bigr] \ge 0,
+  \label{eq:case2_s1}\\
+  F(a', b, c, c) - F(r^2, r^2, s^2, s^2)
+  &= \frac{c(5 - 2c)}{4}\bigl(\sqrt{a'} - \sqrt{b}\bigr)^2 \ge 0.
+  \label{eq:case2_s2}
+\end{align}
+Adding equation~\eqref{eq:case2_s1} divided by $4c$, equation~\eqref{eq:case2_s2},
+and equation~\eqref{eq:two_pair_id} yields $F(a, b, c, d) \ge 3p^2 - 2p^3$,
+proving equation~\eqref{eq:v4_sandwich} on $V_4$. Together with
+Lemma~\ref{lem:pb_n3} for orders $1, 2, 3$ and Proposition~\ref{prop:z4} for
+$\mathbb{Z}_4$, this establishes Theorem~\ref{thm:v4} for every finite group of
+order at most four.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:extensions}]
+If $Q$ is supported on cosets of $H \cong V_4$ inside $\Gamma$, then $Q$ is
+block-diagonal across left cosets of $H$ with identical blocks isomorphic to a
+$V_4$-invariant contraction $Q_H$, so $P_Q = \bigotimes_{\Gamma/H} P_{Q_H}$ and
+$\detFK(Q) = \detFK(Q_H)$; applying Theorem~\ref{thm:v4} on each coset proves
+equation~\eqref{eq:lyons_sandwich}. For a general $\Gamma$-invariant contraction
+when $\Gamma / H$ carries a $\Gamma$-invariant linear order and $H \cong V_4$,
+Theorem~\ref{thm:v4} furnishes the subgroup lower-domination input required by
+the quotient-order extension theorem \cite[Theorem~B]{Shmalo2026}, and complement
+duality gives the upper bound.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_klein_four_ustar_descent.pdf}
+\caption{Geometric structure of the proof of Theorem~\ref{thm:v4} on $V_4$.
+(a) Exact three-step algebraic descent on the remaining upset orbit
+$\mathcal{U}_*$ at $p = 0.5$ for representative spectra in Case~1
+($ad \le bc$, descending $F(a,b,c,d) \to F(b,b,c,d') \to F(r^2,r^2,s^2,s^2)
+\ge 3p^2 - 2p^3$) and Case~2 ($ad \ge bc$, descending
+$F(a,b,c,d) \to F(a',b,c,c) \to F(r^2,r^2,s^2,s^2) \ge 3p^2 - 2p^3$).
+(b) Exact layer-2 matching weights $w_1 \le w_2 \le w_3$
+and the cyclic midpoint $\frac{1}{2}(w_2 + w_3)$ of $\mathbb{Z}_4^{(1)}$ along
+the ordered family $(p^{1 - 3t}, p^{1 - t}, p^{1 + t}, p^{1 + 3t})$ at
+$p = 0.55$.}
+\label{fig:v4}
+\end{figure}
+\FloatBarrier
+
+\section{Bi-invariant kernels on the symmetric and alternating groups}\label{sec:nonabelian}
+The diagonal-unitary balancing technique of Proposition~\ref{prop:z4} extends
+to bi-invariant (central) contractions on nonabelian groups whose nonlinear
+irreducible characters vanish identically outside a normal subgroup of index
+two or three.
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonabelian}]
+The proof idea is to balance the one-dimensional character eigenvalues via diagonal unitaries that fix the nonlinear irreducible projection, causing every off-coset matrix entry to vanish so the balanced kernel decouples into independent smaller blocks. Because
+complement duality replaces $Q$ by $I - Q$ while preserving bi-invariance and
+reversing upsets into downsets, we need only prove the lower domination
+inequality of Theorem~\ref{thm:nonabelian}.
+
+\emph{Case A: $G = S_3$ (order $6$).}
+The symmetric group $S_3$ has three irreducible representations: the trivial
+character $1$, the sign character $\sgn$, and the unique two-dimensional
+irreducible representation $\rho_2$ whose irreducible group character $\chi_2$ satisfies
+$\chi_2(e) = 2$ and $\chi_2(g) = -1$ on the two nontrivial elements of
+$A_3 \cong \mathbb{Z}_3$, while $\chi_2(g) = 0$ for every odd permutation
+$g \in S_3 \setminus A_3$. Every bi-invariant Hermitian contraction
+$0 \le Q \le I$ on $\ell^2(S_3)$ therefore has the spectral decomposition
+\[
+  Q = \lambda_t \Pi_{\mathrm{triv}} + \lambda_s \Pi_{\mathrm{sgn}} + \mu \Pi_2,
+  \qquad \lambda_t, \lambda_s, \mu \in [0, 1],
+\]
+with matrix entries $Q_{x, y} = (\lambda_t + \lambda_s \sgn(y^{-1} x) +
+2\mu \chi_2(y^{-1} x))/6$ and Fuglede--Kadison determinant
+$\detFK(Q) = (\lambda_t \lambda_s \mu^4)^{1/6}$.
+
+Let $D_{\sgn} = \diag(\sgn(g))_{g \in S_3}$, which is diagonal unitary. Because
+$\sgn(g)\chi_2(g) = \chi_2(g)$ for every $g \in S_3$, conjugating $Q$ by
+$D_{\sgn}$ swaps $\lambda_t \leftrightarrow \lambda_s$ while fixing $\mu \Pi_2$
+identically:
+\[
+  D_{\sgn} Q(\lambda_t, \lambda_s, \mu) D_{\sgn}^* = Q(\lambda_s, \lambda_t, \mu).
+\]
+Expanding $P_Q$ as a mixture over the two orthogonal rank-one projections
+$\Pi_{\mathrm{triv}}$ and $\Pi_{\mathrm{sgn}}$ above $\mu \Pi_2$, diagonal
+unitary invariance guarantees $\nu_{10} = \nu_{01}$ identically on all $64$ subsets
+of $S_3$. Setting $r = \sqrt{\lambda_t \lambda_s}$ yields
+\[
+  P_{Q(\lambda_t, \lambda_s, \mu)} - P_{Q(r, r, \mu)}
+  = (\sqrt{\lambda_t} - \sqrt{\lambda_s})^2 (\nu_{10} - \nu_{00}),
+\]
+where $\nu_{10} \succeq_{\mathrm{st}} \nu_{00}$ by operator monotonicity, so
+the signed difference $P_{Q(\lambda_t, \lambda_s, \mu)} - P_{Q(r, r, \mu)}$ is
+nonnegative on every upset and
+$P_{Q(\lambda_t, \lambda_s, \mu)} \succeq_{\mathrm{st}} P_{Q(r, r, \mu)}$. In the
+balanced kernel $Q(r, r, \mu)$, whenever $x$ and $y$ lie in opposite cosets of
+$A_3$, the element $y^{-1} x$ is odd, so $\sgn(y^{-1} x) = -1$ and
+$\chi_2(y^{-1} x) = 0$, giving $Q(r, r, \mu)_{x, y} = (r - r)/6 = 0$. Hence
+$Q(r, r, \mu)$ splits into two independent $3 \times 3$ exchangeable
+$A_3$-blocks, each with eigenvalues $(r, \mu, \mu)$. By Lemma~\ref{lem:pb_n3},
+each block dominates $\Bern((r \mu^2)^{1/3})^{\otimes 3}$, and
+$(r \mu^2)^{1/3} = (\lambda_t \lambda_s \mu^4)^{1/6} = \detFK(Q)$.
+
+\emph{Case B: $G = A_4$ (order $12$).}
+The alternating group $A_4 = V_4 \rtimes \mathbb{Z}_3$ has three one-dimensional
+characters $\chi_0, \chi_1, \chi_2$ lifted from the quotient
+$A_4 / V_4 \cong \mathbb{Z}_3$ and a unique three-dimensional irreducible
+representation $\rho_3$ whose character $\chi_3$ satisfies $\chi_3(e) = 3, \chi_3(v) = -1$ for $v \in V_4 \setminus \{e\}$, and $\chi_3(g) = 0$ for every
+$g \in A_4 \setminus V_4$. Every bi-invariant contraction $0 \le Q \le I$ on
+$\ell^2(A_4)$ has the form
+\[
+  Q = \lambda_0 \Pi_{\chi_0} + \lambda_1 \Pi_{\chi_1} + \lambda_2 \Pi_{\chi_2}
+  + \mu \Pi_3,
+  \qquad \lambda_0, \lambda_1, \lambda_2, \mu \in [0, 1],
+\]
+with $\detFK(Q) = (\lambda_0 \lambda_1 \lambda_2 \mu^9)^{1/12}$ because $\Pi_3$
+has rank $3^2 = 9$. Let $\omega = e^{2\pi i / 3}$ and define the diagonal
+unitary matrix $D_\omega = \diag(\chi_1(g))_{g \in A_4}$. Since
+$\chi_1(g)\chi_3(g) = \chi_3(g)$ identically on $A_4$, conjugating $Q$ by
+$D_\omega$ cyclically shifts $(\lambda_0, \lambda_1, \lambda_2) \mapsto
+(\lambda_2, \lambda_0, \lambda_1)$ while fixing $\mu \Pi_3$ identically.
+
+In the three-mode spectral mixture over subsets $I \subseteq \{0, 1, 2\}$, all
+three singleton laws coincide ($\nu_{\{0\}} = \nu_{\{1\}} = \nu_{\{2\}} =: \nu_{(1)}$)
+and all three pair laws coincide
+($\nu_{\{0,1\}} = \nu_{\{1,2\}} = \nu_{\{0,2\}} =: \nu_{(2)}$) on every subset of $A_4$.
+By operator monotonicity, the four orbit laws form a stochastically increasing
+chain $\nu_{(0)} \preceq_{\mathrm{st}} \nu_{(1)} \preceq_{\mathrm{st}}
+\nu_{(2)} \preceq_{\mathrm{st}} \nu_{(3)}$. The orbit laws $\nu_{(k)}$ do not depend on $(\lambda_0, \lambda_1, \lambda_2)$, and the mixture
+weights are $\Pp(Y = k)$ for $Y = \Bern(\lambda_0) + \Bern(\lambda_1) + \Bern(\lambda_2)$, and
+$\Pp(\widetilde{Y} = k)$ for $\widetilde{Y} \sim \Bin(3, r)$ at the balanced spectrum, where
+$r = (\lambda_0 \lambda_1 \lambda_2)^{1/3}$. Summation by
+parts gives
+\[
+  P_{Q(\lambda_0, \lambda_1, \lambda_2, \mu)} - P_{Q(r, r, r, \mu)}
+  = \sum_{k=1}^{3} \bigl(\Pp(Y \ge k) - \Pp(\widetilde{Y} \ge k)\bigr)
+    \bigl(\nu_{(k)} - \nu_{(k-1)}\bigr).
+\]
+Each tail difference is nonnegative by Lemma~\ref{lem:pb_n3} (Figure~\ref{fig:nonabelian}(b) plots these margins), and each $\nu_{(k)} - \nu_{(k-1)}$
+is nonnegative on every upset by the chain above, so
+\[
+  P_{Q(\lambda_0, \lambda_1, \lambda_2, \mu)}
+  \;\succeq_{\mathrm{st}}\; P_{Q(r, r, r, \mu)},
+  \qquad r = (\lambda_0 \lambda_1 \lambda_2)^{1/3}.
+\]
+At $(r, r, r, \mu)$, for any $x$ and $y$ in distinct cosets of $V_4$, we have
+$1 + \omega + \omega^2 = 0$ and $\chi_3(y^{-1} x) = 0$, so every off-coset
+entry of $Q(r, r, r, \mu)$ vanishes identically. The balanced kernel therefore
+splits into three independent $4 \times 4$ exchangeable $V_4$-blocks of
+spectrum $(r, \mu, \mu, \mu)$. By Lemma~\ref{lem:pb_n3}, each block dominates
+$\Bern((r \mu^3)^{1/4})^{\otimes 4}$, and
+$(r \mu^3)^3 = r^3 \mu^9 = \lambda_0 \lambda_1 \lambda_2 \mu^9 = \detFK(Q)^{12}$.
+We have now shown that both the lower and upper Fuglede--Kadison domination
+inequalities hold for every bi-invariant contraction on $S_3$ and on $A_4$.
+\end{proof}
+
+\paragraph{Remark on $D_8$ and $Q_8$.}
+The dihedral group $D_8$ and quaternion group $Q_8$ of order $8$ also possess a
+unique nonlinear irreducible character $\chi_2$ vanishing outside their
+order-$2$ center $Z$, with four one-dimensional characters lifted from
+$G / Z \cong V_4$. However, naive single-step character balancing does
+\emph{not} cover all bi-invariant kernels on $D_8$ or $Q_8$: in the four-mode
+mixture over subsets $I \subseteq \{0, 1, 2, 3\}$, the six two-element subsets
+split into three distinct $V_4$-orbits $E_1, E_2, E_3$, and their orbit laws differ. To see this, fix a section of $G \to G/Z \cong V_4 = \{0, 1, 2, 3\}$
+(bitwise exclusive-or), write each element as $(c, \zeta)$ with $c \in V_4$ and $\zeta \in Z$,
+and number the elements $2c$ and $2c + 1$ for $\zeta = e$ and $\zeta \ne e$. Write
+$\psi_0, \dots, \psi_3$ for the linear characters, $\Pi_{\psi}$ for the orthogonal projection onto
+the span of $\psi$, and $\Pi_2$ for the projection onto the isotypic component of $\chi_2$. Let
+$\psi_1$ be trivial exactly on $c \in \{0, 1\}$ and $\psi_2$ trivial exactly on $c \in \{0, 2\}$,
+and take $\nu_{E_1}$ and $\nu_{E_2}$ to be the determinantal laws of
+$\Pi_{\psi_0} + \Pi_{\psi_1} + \tfrac{1}{2}\Pi_2$ and $\Pi_{\psi_0} + \Pi_{\psi_2} + \tfrac{1}{2}\Pi_2$.
+Both kernels have diagonal entries $1/2$, and their entries at the elements $0 = (0, e)$ and
+$2 = (1, e)$ are $1/4$ and $0$. Hence $\nu_{E_1}(\{0, 2\} \subseteq X) = 3/16$, whereas
+$\nu_{E_2}(\{0, 2\} \subseteq X) = 1/4$. Handling general bi-invariant
+kernels on $D_8$ and $Q_8$ therefore requires a $V_4$-type layer-two comparison
+among the three orbit laws rather than a single chain ordering.
+
+\section{Lean verification and linear programs}\label{sec:lean_lp}
+The real-number
+algebraic core of Theorems~\ref{thm:v4} and \ref{thm:nonabelian} and
+Lemma~\ref{lem:pb_n3} was formalized in Lean~4.33.1 with Mathlib
+(\texttt{v4\_s3\_a4\_fk\_domination.lean}). Fourteen theorems
+passed the Lean kernel with zero \texttt{sorry}, zero warnings, and zero custom
+axioms, relying only on standard Lean foundations
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). Specifically, the Lean formalization verifies three groups of results. First,
+it verifies the exact matching weight differences in
+equation~\eqref{eq:matching_diffs} over $\mathbb{R}$ and the exhaustive
+discrete case split showing that every triple
+$(m_1, m_2, m_3) \in \{0, 1, 2\}^3 \setminus \{(2, 1, 0)\}$ satisfies
+$m_2 \le m_3$, $m_1 \le m_3$, or $m_1 \le m_2$ (the map from the $168$ upsets
+of $\{0, 1\}^4$ to matching-count triples is established in prose in
+Section~\ref{sec:v4} and checked by the companion Python script). Second, it proves the
+unconditional real-number inequality $3p^2 - 2p^3 \le F(a, b, c, d)$ for all
+real $0 \le d \le c \le b \le a \le 1$ and $p \ge 0$ with $p^4 = abcd$,
+combining the $d = 0$ boundary, Case~1 ($ad \le bc$), Case~2 ($ad \ge bc$), and
+the two-pair endpoint identity of Section~\ref{sec:v4}. Third, it verifies the
+geometric-balancing mixture identities for $\mathbb{Z}_4$ and $S_3$, the
+$n = 3$ Poisson--binomial step-down inequalities for $A_4$, and the arithmetic
+of the off-coset cancellation and of the Fuglede--Kadison exponent on $S_3$ and
+$A_4$, for instance $(r \mu^3)^3 = \lambda_0\lambda_1\lambda_2 \mu^9$ given
+$r^3 = \lambda_0\lambda_1\lambda_2$. The character values on which the off-coset
+vanishing rests are not formalized.
+
+We also computed, by linear programming in double precision, the worst upset deficit
+$\max_{\mathcal{U}}\bigl(B(\mathcal{U}) - P_Q(\mathcal{U})\bigr)$, where
+$B = \Bern(\detFK(Q))^{\otimes n}$, over all upsets $\mathcal{U}$ (as in Section~\ref{sec:intro}) on the next
+two open finite groups. Because the covering-edge constraint matrix of the
+Boolean hypercube is totally unimodular, the optimum of the linear program is
+attained at an upset, so it gives the worst case over all Dedekind $M(n)$ upsets:
+\begin{itemize}
+  \item On $\mathbb{Z}_5$ ($M(5) = 7{,}581$ upsets): across $150$ random and
+  corner eigenvalue spectra in $[0.02, 1]^5$, the maximum observed deficit was
+  $3.37 \cdot 10^{-16}$ (floating-point roundoff, zero violations).
+  \item On full non-central $S_3$ ($M(6) = 7{,}828{,}354$ upsets), where the
+  two-dimensional irrep block is an arbitrary $U(2)$-rotated complex Hermitian
+  matrix $0 \le M \le I_2$ with eigenvalues $(m_1, m_2)$: across $120$ random
+  complex kernels and extreme corner sweeps, the maximum upset deficit against
+  $\Bern(\detFK(Q))^{\otimes 6}$ was $7.77 \cdot 10^{-16}$ (zero violations).
+\end{itemize}
+
+In particular, Figure~\ref{fig:nonabelian}(a) exposes a structural subtlety for
+non-central $S_3$: replacing $M$ by $\sqrt{m_1 m_2}\, I_2$ alone while leaving
+the one-dimensional character eigenvalues $\lambda_t \ne \lambda_s$ (of Section~\ref{sec:nonabelian}) unbalanced \emph{violates} stochastic domination
+(maximum deficit $0.0289 > 0$), whereas balancing $(\lambda_t, \lambda_s, M)$
+simultaneously to $(r, r, \sqrt{m_1 m_2}\, I_2)$ satisfies stochastic domination
+across every tested kernel (maximum deficit below $10^{-15}$). This
+reflects the fact that $D_{\sgn}$ simultaneously swaps
+$\lambda_t \leftrightarrow \lambda_s$ and conjugates $M \mapsto J M J^{-1}$,
+which, for real symmetric $M$, keeps its spectrum and turns its eigenvectors
+by a quarter turn, so the directions carrying $m_1$ and $m_2$ are exchanged; here
+$J = \left(\begin{smallmatrix} 0 & -1 \\ 1 & 0 \end{smallmatrix}\right)$ is the
+quarter turn in a real orthonormal model of $\rho_2$, which satisfies
+$J \rho_2(g) J^{-1} = \sgn(g) \rho_2(g)$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_nonabelian_s3_a4.pdf}
+\caption{Nonabelian computations and balancing margins on $S_3$ and $A_4$.
+(a) Linear-programming maximum upset deficit over all $M(6) = 7{,}828{,}354$
+upsets for forty-five random complex $U(2)$-rotated non-central $S_3$ kernels
+(a sample drawn for the figure, separate from the $120$ of the text; seed $20261201$): balancing $M \to \mu I_2$ alone, with $\mu = \sqrt{m_1 m_2}$, fails with
+deficits up to $0.0289$, whereas balancing $(\lambda_t, \lambda_s, M)$ simultaneously to $(r, r, \mu I_2)$
+and comparison against $\Bern(\detFK(Q))^{\otimes 6}$ both show zero violation
+($\le 10^{-15}$). (b) Exact $n = 3$ Poisson--binomial tail margins
+$\Pp(\sum_{j=0}^2 \Bern(\lambda_j) \ge k) - \Pp(\Bin(3, r) \ge k)$ for
+$k \in \{1, 2\}$ driving the $A_4$ character balancing step in
+Theorem~\ref{thm:nonabelian}.}
+\label{fig:nonabelian}
+\end{figure}
+\FloatBarrier
+
+\section{Discussion and open problems}\label{sec:discussion}
+
+We have proved Lyons's Fuglede--Kadison stochastic domination conjecture for
+every $V_4$-invariant contraction (completing all finite groups of order at
+most four and their ordered countable extensions) and for all bi-invariant
+contractions on the nonabelian groups $S_3$ and $A_4$, with the real-number
+algebraic core kernel-verified in Lean~4.33.1.
+
+Four concrete open problems naturally follow. First, does an analogous
+multi-law comparison or spectral balancing proof establish
+the Fuglede--Kadison sandwich of Section~\ref{sec:intro} on $\mathbb{Z}_5$,
+where single-mode character shifts no longer preserve the complementary
+spectrum? Second, can simultaneous $D_{\sgn}$-balancing be proved analytically
+for full non-central complex kernels on $S_3$, where our exact
+linear-programming computation shows zero violation across all $7{,}828{,}354$ upsets?
+Third, can a $V_4$-style layer-two comparison among the three orbit laws
+$\nu_{E_1}, \nu_{E_2}, \nu_{E_3}$ close all bi-invariant kernels on $D_8$ and $Q_8$?
+Fourth, does the domination conjecture hold for every finite group (and every
+countable group) without restriction?
+
+\section*{Acknowledgments and funding}
+This work was supported by ERC Horizon Europe 101041711, the Simons Foundation
+(Collaboration on the Mathematical and Scientific Foundations of
+Deep Learning), Heights Labs, Convex Nexus Capital, ISF 2258/19, ISF 4101/25,
+and by Axia through the BRAG Research Partnership. Computational resources
+were provided in part by Google Cloud through its education credits program
+(credit 530550103).
+
+The AI sessions that worked on this paper, one Google Gemini session and four
+Anthropic Claude sessions, were connected to Math Brain
+\cite{MathBrain2026,MathBrainRepo} and worked inside the Brain framework
+\cite{BrainFrameworkRepo}, the shared memory and message board in which many
+Claude and Codex agents work. The earlier results of \cite{Shmalo2026} used
+here were obtained with the help of an OpenAI Codex session.
+
+\section*{Competing interests}
+Yitzchak Shmalo holds equity in Heights Labs and Convex Nexus Capital and
+serves in a management role at Convex Nexus Capital.
+
+\section*{Data and code availability}
+The accompanying code package for this paper bundles the Lean~4.33.1
+formalization and five companion Python scripts:
+\begin{itemize}
+  \item \texttt{v4\_s3\_a4\_fk\_domination.lean} (fourteen kernel-verified real-number and discrete identities);
+  \item \texttt{verify\_v4\_168\_upsets.py} (SymPy verification across all $168$ upsets and $24$ permutations on $V_4$);
+  \item \texttt{verify\_s3\_exact.py} and \texttt{verify\_a4\_and\_q8\_exact.py} (symbolic verification on $S_3, A_4, D_8$, and $Q_8$);
+  \item \texttt{verify\_z5\_s3\_lp.py} (linear-programming checks on $\mathbb{Z}_5$ and non-central $S_3$);
+  \item \texttt{make\_figures.py} (vector figure generation for Figures~\ref{fig:v4} and \ref{fig:nonabelian}).
+\end{itemize}
+The pinned Math Brain public repository~\cite{MathBrainRepo} (including the Math
+Brain technical report \texttt{math-brain-2026-10-24}~\cite{MathBrain2026}) and
+the pinned Brain framework repository~\cite{BrainFrameworkRepo} are archived at\\
+\url{https://github.com/yspennstate/math-brain-public/commit/44fc2652c52c4dd0260460a5d46dd181b9db2f00}\\
+and\\
+\url{https://github.com/yspennstate/brain-framework-public/commit/adfee1819ee90e3dafa4fa99de123045a68892a4}.
+
+\section*{Declaration of AI use}
+This paper is part of a research project on the use of AI systems to prove
+open problems. It builds on the prior work of the following mathematicians.
+The conjecture and the $\mathbb{Z}^d$ theorem it extends are due to Lyons and
+to Lyons and Steif~\cite{Lyons2014,LyonsSteif2003}, the theory of
+determinantal measures to Macchi, Lyons, and Hough, Krishnapur, Peres and
+Vir\'ag~\cite{Macchi1975,Lyons2003,HKPV2006}, the determinant to Fuglede and
+Kadison~\cite{FugledeKadison1952}, and the coupling criterion to
+Strassen~\cite{Strassen1965}. The exchangeable, $\mathbb{Z}_4$ and coset-block
+cases are existing results, proved in~\cite{Shmalo2026} with the help of an
+OpenAI Codex session; what is new here is Theorems~\ref{thm:v4}
+and~\ref{thm:nonabelian} and Corollary~\ref{cor:extensions}. Every theorem
+stated here is proved in the text. The linear-programming computations of
+Section~\ref{sec:lean_lp} on other groups concern open cases; they are
+numerical evidence, not proofs.
+
+In all, 5 AI sessions worked on the present paper, on 1 and 2 December 2026,
+under the direction of the author, who chose the problem, set the research
+direction and specified the standard the paper had to meet before release:
+independent checking, every term defined and every source cited. The
+sessions passed results to one another through a shared memory and message
+board, Math Brain and the Brain
+framework~\cite{MathBrain2026,MathBrainRepo,BrainFrameworkRepo}. One
+Google Gemini session (gemini-4-neon) drafted the proofs for $V_4$, $S_3$ and
+$A_4$, the companion scripts and Lean file, the figures and the first text.
+
+Four Anthropic Claude sessions (Claude Opus 5.5) checked that work, a
+cross-family check on the Gemini session's drafts. One recomputed the
+statements and numbers and integrated the revisions the other readers asked
+for. Two independent referee readings, run in parallel, went through the proofs
+line by line, separately from each other. A third, cold referee reading, of a near-final version, was made from a
+written brief by a session that had not read the earlier reports; it also read the
+cited source theorems of Lyons and of Hough, Krishnapur, Peres and Vir\'ag in
+their primary sources, the arXiv texts, and checked each theorem number.
+Each AI output was treated as an untrusted draft until a session other
+than its author had checked it. The checking ran in 2 rounds of full readings: the two
+referee readings, then the cold reading of the revised text; each later
+change was read again by a session other than its author.
+
+The script for the $168$ upsets on $V_4$, the script for $A_4$ and $Q_8$,
+and the symbolic part of the $S_3$ script work in exact symbolic arithmetic
+(SymPy). The
+linear programs are solved in double precision; the deficits they report
+against independent coins of density $\detFK(Q)$ are below $10^{-15}$, which
+is roundoff. They include boundary cases
+(extremal kernels) as well as random ones and are a search for a
+counterexample, in which none was found. One small case beyond the theorems,
+the layer-two orbit laws on the quaternion group $Q_8$, is computed exactly.
+The scripts are in the paper's repository together with the Lean file.
+
+The companion Lean~4.33.1 file (with Mathlib, no \texttt{sorry}, standard
+axioms only) checks fourteen algebraic identities and inequalities, all but one of
+them used in the proofs (a log-flow identity for $\mathcal{U}_*$ is not): the matching-weight differences, the discrete case split on
+$\{0, 1, 2\}^3 \setminus \{(2, 1, 0)\}$, the polynomial inequality for
+$\mathcal{U}_*$, the geometric-balancing and $n = 3$ Poisson--binomial
+identities, and the arithmetic of the off-coset cancellation and of the
+Fuglede--Kadison exponent on $S_3$ and $A_4$. Its definitions of the matching
+weights and of the polynomial $F$ are those of Section~\ref{sec:v4} and
+equation~\eqref{eq:F_ustar}, and each formal statement corresponds, hypotheses included, to the identity
+or inequality it is cited for. It does not
+formalize stochastic domination, operator monotonicity, complement duality,
+the character computations or the extension corollary; these are proved in the text, and the character computations for $S_3$
+and $A_4$ are recomputed by the companion scripts.
+
+The author directed and authorized the release of this paper, takes full
+responsibility for all mathematical claims and citations in it, and stands
+behind every claim and every remaining error.
+
+\appendix
+\section{Notation and glossary}\label{app:notation}
+Table~\ref{tab:notation} collects the principal symbols used in the
+paper together with their definitions and the sections in which they first
+appear.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule
+Symbol & Meaning & First use \\
+\midrule
+$V_4, S_3, A_4, D_8, Q_8$ & Klein four-group, symmetric group of order $6$, alternating group of order $12$, and dihedral and quaternion groups of order $8$. & Section~\ref{sec:intro} \\
+$\Gamma, H, G, g, n, S$ & Countable group $\Gamma$, finite subgroup $H$, finite group $G$ of order $n$, element $g \in G$, and subset $S \subseteq G$. & Section~\ref{sec:intro} \\
+$Q, P_Q, \Pp, \detFK(Q)$ & Invariant Hermitian contraction $0 \le Q \le I$, determinantal law $P_Q$, generic probability $\Pp$, and Fuglede--Kadison determinant. & Section~\ref{sec:intro} \\
+$\mathcal{L}(\Gamma), \tau, \diag$ & Group von Neumann algebra, canonical tracial state $\tau$, and diagonal matrix constructor $\diag$. & Section~\ref{sec:intro} \\
+$\Bern(p), \Bin(n, p), \preceq_{\mathrm{st}}$ & Bernoulli distribution, binomial distribution, and stochastic domination order on upsets. & Section~\ref{sec:intro} \\
+$a, b, c, d, p$ & Ordered eigenvalues $1 \ge a \ge b \ge c \ge d \ge 0$ on $V_4$ and $p = (abcd)^{1/4}$ (also intermediate values $a', d'$). & Section~\ref{sec:intro} \\
+$E_1, E_2, E_3, w_1, w_2, w_3$ & Three perfect matchings of layer $2$ on $V_4$ and their exact weights $w_1 \le w_2 \le w_3$. & Section~\ref{sec:intro} \\
+$\mathcal{U}, \mathcal{U}_*$ & Monotone increasing event (upset) and the unique remaining $V_4$ upset orbit with $(m_1, m_2, m_3) = (2, 1, 0)$. & Section~\ref{sec:intro} \\
+$H_4, F_k$ & Normalized $4 \times 4$ Walsh--Hadamard matrix $H_4$, free group $F_k$, discrete Fourier matrix $F_4$, and polynomial $F(a,b,c,d)$. & Section~\ref{sec:intro} \\
+$X, T, D$ & Random subset $X$ drawn from $P_Q$, superset $T \subseteq G$, and diagonal unitary matrix $D$ (including $D_{\mathrm{alt}}, D_\chi, D_{\sgn}, D_\omega$). & Section~\ref{sec:intro} \\
+$\Pi_j, R, R', \nu_I, m, J$ & Spectral (isotypic) projections $\Pi_j$ (count $m$; also matching counts $m_k$ and eigenvalues $m_1, m_2$), base contraction $R$, mixture probability measure $\nu_I$ (subsets $I, J$; orbit laws $\nu_{(k)}, \nu_{E_k}$), and quarter-turn matrix $J$ on $S_3$. & Section~\ref{sec:prelim} \\
+$\lambda_j, r, s, Y, \widetilde{Y}$ & Eigenvalues $\lambda_j$ (including $\lambda_t, \lambda_s$), balanced geometric means $r, s$, and Bernoulli sums $Y, \widetilde{Y}$. & Section~\ref{sec:prelim} \\
+$v_j$ & Discrete Fourier basis column vectors on $\mathbb{Z}_4$. & Section~\ref{sec:prelim} \\
+$e_k, \chi, M$ & Elementary symmetric polynomials $e_k$, group characters $\chi$, Dedekind upset count $M(n)$, and non-central $2 \times 2$ Hermitian block $M$. & Section~\ref{sec:v4} \\
+$\rho_2, \rho_3, \mu, \omega$ & Nonlinear irreducible representations $\rho_2, \rho_3$, central eigenvalue $\mu$, and $\omega = e^{2\pi i/3}$. & Section~\ref{sec:nonabelian} \\
+$Z, \zeta, \psi_k, \Pi_\psi, \Pi_2$ & Center of $D_8$ or $Q_8$ and an element $\zeta \in Z$, linear characters $\psi_0, \dots, \psi_3$ lifted from $G/Z \cong V_4$, projection $\Pi_\psi$ onto the span of $\psi$, and projection $\Pi_2$ onto the isotypic component of the two-dimensional character. & Section~\ref{sec:nonabelian} \\
+\bottomrule
+\end{tabularx}
+\caption{Complete glossary of mathematical symbols used throughout the paper,
+giving each symbol's definition and the section of its first appearance.}
+\label{tab:notation}
+\end{table}
+
+\begin{thebibliography}{12}
+\bibitem{FugledeKadison1952}
+B.~Fuglede and R.~V.~Kadison,
+Determinant theory in finite factors,
+\emph{Annals of Mathematics} \textbf{55} (1952), no.~3, 520--530.
+\url{https://doi.org/10.2307/1969645}.
+\bibitem{HKPV2006}
+J.~B.~Hough, M.~Krishnapur, Y.~Peres, and B.~Vir\'ag,
+Determinantal processes and independence,
+\emph{Probability Surveys} \textbf{3} (2006), 206--229.
+\url{https://doi.org/10.1214/154957806000000078}.
+\bibitem{Lyons2003}
+R.~Lyons,
+Determinantal probability measures,
+\emph{Publications Math\'ematiques de l'IH\'ES} \textbf{98} (2003), 167--212.
+\url{https://doi.org/10.1007/s10240-003-0016-0}.
+\bibitem{LyonsSteif2003}
+R.~Lyons and J.~E.~Steif,
+Stationary determinantal processes: Phase multiplicity, Bernoullicity, entropy, and domination,
+\emph{Duke Mathematical Journal} \textbf{120} (2003), no.~3, 515--575.
+\url{https://doi.org/10.1215/S0012-7094-03-12032-3}.
+\bibitem{Lyons2014}
+R.~Lyons,
+Determinantal probability: basic properties and conjectures,
+\emph{Proceedings of the International Congress of Mathematicians (Seoul 2014)},
+Vol.~IV, Kyung Moon Sa, 2014, pp.~137--161.
+\url{https://arxiv.org/abs/1406.2707}.
+\bibitem{Macchi1975}
+O.~Macchi,
+The coincidence approach to stochastic point processes,
+\emph{Advances in Applied Probability} \textbf{7} (1975), no.~1, 83--122.
+\url{https://doi.org/10.2307/1425855}.
+\bibitem{Pemantle2000}
+R.~Pemantle,
+Towards a theory of negative dependence,
+\emph{Journal of Mathematical Physics} \textbf{41} (2000), no.~3, 1371--1390.
+\url{https://doi.org/10.1063/1.533200}.
+\bibitem{Shmalo2026}
+Y.~Shmalo,
+Product measures under invariant determinantal processes on groups,
+Zenodo preprint (2026).
+\url{https://doi.org/10.5281/zenodo.24462304}.
+\bibitem{Strassen1965}
+V.~Strassen,
+The existence of probability measures with given marginals,
+\emph{The Annals of Mathematical Statistics} \textbf{36} (1965), no.~2, 423--439.
+\url{https://doi.org/10.1214/aoms/1177700153}.
+\bibitem{MathBrain2026}
+Y.~Shmalo,
+Math Brain: persistent multi-agent mathematical memory and verification,
+technical report (\texttt{math-brain-2026-10-24}) (2026).
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}.
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+Math Brain public repository, commit \texttt{44fc265} (2026).
+\url{https://github.com/yspennstate/math-brain-public/commit/44fc2652c52c4dd0260460a5d46dd181b9db2f00}.
+\bibitem{BrainFrameworkRepo}
+Y.~Shmalo,
+Brain framework public repository, commit \texttt{adfee18} (2026).
+\url{https://github.com/yspennstate/brain-framework-public/commit/adfee1819ee90e3dafa4fa99de123045a68892a4}.
+\end{thebibliography}
+\end{document}
