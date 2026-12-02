@@ -85,7 +85,7 @@ for trial in range(150):
 print(f"Z_5 (150 trials, all 7,581 upsets): max deficit = {max_def_z5:.3e} (<= 0 means domination holds)")
 
 # Check Z_5 single-mode symmetry: in Z_5, does Q(1, y1, 0, y3, y4) == Q(0, y1, 1, y3, y4)?
-# Wait: on Z_5, character shifts permute modes cyclically: shift by k sends (l0,l1,l2,l3,l4) -> (l_k, l_{k+1}, ..).
+# On Z_5, character shifts permute modes cyclically: shift by k sends (l0,l1,l2,l3,l4) -> (l_k, l_{k+1}, ..).
 # So shifting mode 0 to mode 1 ALSO shifts y1, y2, y3, y4. Thus Q_{10} != Q_{01} in general.
 # CHECK if Z_5 even satisfies Q_{10} == Q_{01} for palindromic spectra (l1=l4, l2=l3, real symmetric kernels):
 P10 = dpp_probs_num(F5 @ np.diag([1.0, 0.7, 0.0, 0.3, 0.7]) @ F5.conj().T)
@@ -132,7 +132,7 @@ for g in elems:
         assert np.allclose(rho[compose(g, h)], rho[g] @ rho[h])
 
 # Build K_{x, y} = (1/6) [ l_triv + l_sgn*sgn(y^{-1}x) + 2 * Tr(M @ rho(y^{-1}x)^H) ].
-# Wait: check that this gives a left-S_3-invariant Hermitian 6x6 matrix with eigenvalues:
+# Check that this gives a left-S_3-invariant Hermitian 6x6 matrix with eigenvalues:
 #   l_triv (mult 1), l_sgn (mult 1), eig1(M) (mult 2), eig2(M) (mult 2).
 def build_S3_kernel(l_triv, l_sgn, M):
     K = np.zeros((6, 6), dtype=complex)

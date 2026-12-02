@@ -45,11 +45,11 @@ print("  2. Balanced K_A4(r,r,r,mu) off-coset entries == ALL ZERO.")
 print("     Splits into 3 independent 4x4 exchangeable V_4 blocks, each with spectrum:", eigs_B4)
 assert eigs_B4 == {r: 1, mu: 3}
 print("     Each 4x4 exchangeable block dominates Bern((r*mu^3)^{1/4})^4 = Bern((l0*l1*l2*mu^9)^{1/12})^4 = Bern(det_FK(K))^4.")
-print("  >>> 100% IRONCLAD, ZERO-GAP PROOF FOR ALL BI-INVARIANT KERNELS ON A_4 (ORDER 12). <<<")
+print("  Hence domination holds for every bi-invariant kernel on A_4 (order 12).")
 
 # Check also: what about ANY Frobenius / Camina group G of order 2*|N| or 3*|N| where all nonlinear irreps vanish outside N
 # and |N| <= 4?
-# Wait: check which groups satisfy that.
+# Groups with this property:
 #   - S_3 = Z_3 \rtimes Z_2 (|N|=3, |G/N|=2): ALL bi-invariant kernels PROVED.
 #   - A_4 = V_4 \rtimes Z_3 (|N|=4, |G/N|=3): ALL bi-invariant kernels PROVED.
 #   - Check Q_{E1} vs Q_{E2} on Q_8.

@@ -8,7 +8,7 @@
 2. Test NON-CENTRAL M on S_3 (eigenvalues m1 != m2):
    - What happens when we balance (m1, m2) -> (sqrt(m1*m2), sqrt(m1*m2)) keeping l_triv, l_sgn fixed?
    - Does P_K(lt, ls, U diag(m1, m2) U^H) ALWAYS stochastically dominate P_K(lt, ls, sqrt(m1*m2)*I_2)?.
-   LET'S CHECK VIA EXACT LP OVER ALL 7,828,354 UPSETS.
+   Checked by linear programming over all 7,828,354 upsets.
 """
 import numpy as np
 import sympy as sp
@@ -64,7 +64,7 @@ print("  3. Exact spectral decomposition verified: K = lt*P_triv + ls*P_sgn + mu
 print("     Since D_sgn*K(1,0,mu)*D_sgn = K(0,1,mu), Q_{10} == Q_{01} identically for ALL 64 subsets.")
 print("     By Cauchy-Binet mixture linearity: P(lt,ls,mu) - P(r,r,mu) = (sqrt(lt)-sqrt(ls))^2 * (Q_{10} - Q_{00}) >=_st 0.")
 print("     And P(r,r,mu) = P_{Z_3}(r,mu,mu)^{otimes 2} >=_st Bern((r*mu^2)^{1/3})^{otimes 6} = Bern(det_FK(K))^{otimes 6}.")
-print("  >>> 100% COMPLETE 3-LINE PROOF FOR ALL BI-INVARIANT KERNELS ON NONABELIAN S_3. <<<\n")
+print("  Hence domination holds for every bi-invariant kernel on S_3.\n")
 
 # --- PART 2: TEST WHETHER NON-CENTRAL M ON S_3 ALWAYS DOMINATES ITS BALANCED CENTRAL VERSION. ---
 print("=== PART 2: TESTING NON-CENTRAL S_3 DOMINATING BALANCED CENTRAL S_3 ===")

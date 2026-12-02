@@ -85,20 +85,20 @@ print(f"Permutations of (a,b,c,d) realized by vertex relabeling: {sym_ok} / 24")
 assert sym_ok == 24
 
 # 3. Build all 3 cyclic Z_4 laws on the same 4 vertices (3 non-isomorphic 4-cycles on 4 vertices)
-#    Wait: a cyclic Z_4 DFT is F4_{jk} = i^{jk}/2. The 3 ways to match eigenvalues (a,b,c,d) into
+#    A cyclic Z_4 DFT is F4_{jk} = i^{jk}/2. The 3 ways to match eigenvalues (a,b,c,d) into
 #    opposite pairs {chi_0, chi_2} and {chi_1, chi_3} give the 3 cyclic laws Z_4^(1,2,3).
 I = sp.I
 F4 = sp.Matrix([[I**(j*k) for k in range(4)] for j in range(4)]) / 2
 # On vertices 0,1,2,3 in cyclic order, edges of the 4-cycle are {0,1},{1,2},{2,3},{3,0} (masks 3,6,12,9)
 # and diagonals are {0,2},{1,3} (masks 5,10).
-# Wait: for V_4, layer-2 pairs are:
+# For V_4, the layer-2 pairs are:
 #   E1 = {3, 12} ({0,1},{2,3}), E2 = {5, 10} ({0,2},{1,3}), E3 = {6, 9} ({1,2},{0,3}).
 # By assigning vertex orderings of Z_4 so that the diagonal matching is E1, E2, or E3:
 #   Standard ordering [0,1,2,3] has diagonals {0,2},{1,3} = E2 (masks 5,10)
 #   Ordering [0,2,1,3] has diagonals {0,1},{2,3} = E1 (masks 3,12)
 #   Ordering [0,1,3,2] has diagonals {0,3},{1,2} = E3 (masks 6,9)
 # AND for each cyclic ordering, we want the eigenvalues arranged so that the cyclic law matches V_4 on layers 0,1,3,4
-# and on the matching weights. Let's check ALL 3 opposite-pairings of (a,b,c,d) in F4 * diag(l0,l1,l2,l3) * F4^H.
+# and on the matching weights. Check all 3 opposite pairings of (a,b,c,d) in F4 * diag(l0,l1,l2,l3) * F4^H.
 # In Z_4, diag(l0,l1,l2,l3) has opposite pairs {l0,l2} and {l1,l3}.
 print("\n=== 3. COMPARING V_4 WITH CYCLIC Z_4 LAWS ===")
 # Check what layer-2 weights Z_4 gives for diag(l0,l1,l2,l3):
@@ -111,8 +111,7 @@ print("Z_4 edge - diag:", sp.factor(P_Z4_gen[3] - P_Z4_gen[5]))
 print("V_4 weights: E1(3,12)=", sp.factor(P_V4[3]), "E2(5,10)=", sp.factor(P_V4[5]), "E3(6,9)=", sp.factor(P_V4[6]))
 
 # Define the 3 cyclic laws on the SAME 4 vertices {0,1,2,3} with spectrum {a,b,c,d}:
-# Notice for Z_4, diag weight = ((2*l0*l2 - l0 - l2)*(2*l1*l3 - l1 - l3) + something)? Let's see what it printed.
-# Wait: let's build ALL 3*3 = 9 cyclic Z_4 laws (3 vertex cycle orientations x 3 eigenvalue pairings) and check.
+# Build all 3*3 = 9 cyclic Z_4 laws (3 vertex cycle orientations x 3 eigenvalue pairings) and check.
 z4_laws = {}
 v_orders = {
     "diagE2": [0, 1, 2, 3],  # diagonals {0,2},{1,3} = E2
@@ -190,7 +189,7 @@ for u in upsets:
             covered_by = (key, "EXACT_EQ")
             break
         # Check nonnegativity in ordered variables (d, z, y, x >= 0, a <= 1 => w = 1 - a >= 0)
-        # Note diff is degree <= 2 in (a,b,c,d)? Let's check degree.
+        # Degree of diff in (a,b,c,d).
         poly_d = sp.Poly(diff, a, b, c, d)
         # Homogenize to max degree using (a + w) = 1
         maxd = max(sum(m) for m, _ in poly_d.terms())
@@ -219,18 +218,10 @@ print("\n=== 5. ELEMENTARY PROOF OF U_* ===")
 F = uncovered[0][4]
 D_ad = sp.expand(4*(a*sp.diff(F, a) - d*sp.diff(F, d)))
 print("4*(a*dF/da - d*dF/dd) =", D_ad)
-# Find a super-clean human-readable nonnegative decomposition of D_ad.
-# Test candidate decompositions:
+# Nonnegative decomposition of D_ad in the ordered differences (1-a), (a-b), (b-c), (c-d), d.
 # D_ad = a*b + 2*a*c - 2*b*d - c*d - 2*a*b*c + 2*b*c*d
-# Wait: check (1-a)*.. + ..
-cand = (a - b)*c*(1 - b) + (b - d)*b*(1 - c)  # dummy, let's compute exact human-friendly identity.
-# Rewrite D_ad in terms of (1-a), (a-b), (b-c), (c-d), d:
-# First check D_ad at a=1:
 print("D_ad at a=1:", sp.factor(D_ad.subs(a, 1)))
-# Check D_ad - (1-a)*something.
-# Note D_ad = 2*b*c*(d - a) + a*b + 2*a*c - 2*b*d - c*d
-#           = (a - d)*(2*b*c? no)
-# Let's print its exact terms in (d, z=c-d, y=b-c, x=a-b, w=1-a):
+# Terms of D_ad in (d, z=c-d, y=b-c, x=a-b, w=1-a):
 p_D = sp.Poly(D_ad, a, b, c, d)
 hom_D = 0
 for mon, coeff in p_D.terms():
@@ -239,13 +230,7 @@ for mon, coeff in p_D.terms():
 print("Homogenized D_ad in (d, z=c-d, y=b-c, x=a-b, w=1-a):")
 print(" ", sp.expand(hom_D.subs(subs_ord)))
 
-# Now check a CLEAN 3-term human identity for D_ad.
-# Try: D_ad = 2*a*c*(1-b) + (a*b - c*d) - 2*b*d*(1-c)
-# Wait: a*b - c*d = (a-c)*b + c*(b-d), and a*c*(1-b) vs b*d*(1-c)..
-# Check: 2*(a*c*(1-b) - b*d*(1-c)) + (a*b - c*d)
-# Notice when a >= b >= c >= d and a <= 1:
-#   a*b*(1 - 2*c) + .. wait: if b=1, c=1, d=0 -> D_ad = a + 2*a - 2*a = a >= 0.
-#   Write D_ad = (a - d)*(b + c - 2*b*c) + a*c*(1 - 0).. let's check D_ad - (a - d)*(b + c - 2*b*c).
+# Three-term identity: subtract (a - d)*(b + c - 2*b*c) and factor the remainder.
 rem1 = sp.expand(D_ad - (a - d)*(b + c - 2*b*c))
 print("D_ad - (a-d)*(b+c-2bc) =", sp.factor(rem1))
 # WHOA. Check that.
