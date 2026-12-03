@@ -23,28 +23,28 @@
 \title{Fuglede--Kadison stochastic domination on the Klein four-group and for bi-invariant kernels on the symmetric group of order six and alternating group of order twelve}
 \author{Yitzchak Shmalo\\
   Einstein Institute of Mathematics and\\
-  the Rachel and Selim Benin School of Computer Science and Engineering\\
+  the Rachel and Selim Benin School of\\
+  Computer Science and Engineering\\
   The Hebrew University of Jerusalem\\
   Israel\\
   \texttt{yspennstate@gmail.com}}
-\date{December 1, 2026}
+\date{December 3, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove Lyons's Fuglede--Kadison stochastic domination conjecture for every
-invariant determinantal probability measure on the Klein four-group. This
-completes the conjecture for all finite groups of order at most four as well as
-every countable group extension with a Klein four-group torsion kernel and an
-invariant quotient order. Our proof compares the Klein four-group law against
-three cyclic order-four laws sharing the same spectrum, disposing of one
-hundred sixty-six of all one hundred sixty-eight upsets in one step, and
-resolves the unique remaining upset orbit via a zero-calculus three-term
-polynomial identity verified in Lean~4.33.1 over the real numbers. We also
-prove both domination inequalities for every bi-invariant determinantal kernel
-on the symmetric group of order six and the alternating group of order twelve
-via diagonal-unitary character balancing and coset decoupling, and identify the
-exact obstruction preventing naive single-step balancing on the dihedral and
-quaternion groups of order eight.
+Lyons conjectured two Fuglede--Kadison stochastic domination inequalities for
+invariant determinantal measures on groups, and S.~Chen has proved them on
+every countable group by logarithmic rounding in a submodular base polytope.
+We give direct finite proofs of a different kind for every invariant kernel on
+the Klein four-group and every bi-invariant kernel on the symmetric group of
+order six and the alternating group of order twelve. On the Klein four-group
+we compare the law with three cyclic order-four laws of the same spectrum,
+which settles one hundred sixty-six of the one hundred sixty-eight upsets at
+once; the remaining upset orbit reduces to a three-term polynomial identity
+verified in Lean~4.33.1. On the symmetric and alternating groups we use
+diagonal-unitary character balancing and coset decoupling, and we identify
+the obstruction to single-step balancing on the dihedral and quaternion
+groups of order eight.
 \end{abstract}
 
 \noindent\textbf{MSC 2020.} 60G55, 46L10, 20C15.\\
@@ -52,13 +52,15 @@ quaternion groups of order eight.
 determinant; stochastic domination; Klein four-group; finite nonabelian groups.
 
 \section{Introduction}\label{sec:intro}
-We prove that every invariant determinantal probability measure on the Klein
-four-group $V_4 = \mathbb{Z}_2 \times \mathbb{Z}_2$ satisfies both the lower
-and upper Fuglede--Kadison stochastic domination inequalities conjectured by
-Lyons \cite[Conjecture~5.7]{Lyons2014}, and we establish the same
+We give direct proofs that every invariant determinantal probability measure
+on the Klein four-group $V_4 = \mathbb{Z}_2 \times \mathbb{Z}_2$ satisfies both
+the lower and upper Fuglede--Kadison stochastic domination inequalities
+conjectured by Lyons \cite[Conjecture~5.7]{Lyons2014}, and of the same
 two-sided sandwich for every bi-invariant (central) determinantal kernel on the
 nonabelian symmetric group $S_3$ of order six and alternating group $A_4$ of
-order twelve.
+order twelve. Both statements are special cases of a theorem of Chen
+\cite[Theorem~1.3]{Chen2026}, which proves the two inequalities for every
+equivariant positive contraction on every countable group.
 
 Throughout, $A^*$ denotes the conjugate transpose (adjoint) of a matrix $A$.
 Let $\Gamma$ be a countable discrete group and let $Q$ be a left-$\Gamma$-invariant
@@ -82,7 +84,20 @@ characterized by the existence of a monotone coupling via Strassen's theorem \ci
 On a finite group $G$ both bounds are attained: the event $X = G$ has probability
 $\det Q = \detFK(Q)^{|G|}$ under both $P_Q$ and the lower bound, and the event
 $X = \emptyset$ has probability $\det(I - Q)$ under both $P_Q$ and the upper
-bound, so neither parameter can be improved. What is open is the domination itself.
+bound, so neither parameter can be improved.
+
+Chen \cite[Theorem~1.1]{Chen2026} shows that a product measure
+$\bigotimes_{g} \Bern(p_g)$ is dominated by $P_Q$ exactly when
+$\prod_{g \in S} p_g \le \det(Q_{S, S})$ for every finite $S$, and
+\cite[Theorem~1.3]{Chen2026} proves equation~\eqref{eq:lyons_sandwich} for
+every equivariant positive contraction on every countable group. The
+parameters in equation~\eqref{eq:lyons_sandwich} are optimal for every kernel
+exactly when the group is amenable
+\cite[Corollary~3.4]{Chen2026}; see also \cite[Theorem~A]{Shmalo2026}. On a
+finite group, therefore, equation~\eqref{eq:lyons_sandwich} holds with optimal
+parameters. The proofs below are finite and explicit: they compare
+$P_Q$ with other determinantal laws on the same group, rather than with
+product measures through the inclusion inequalities.
 
 The proof on $V_4$ runs as follows. Every determinantal law on four
 vertices that is invariant under a group of order four, with a fixed spectrum
@@ -98,8 +113,10 @@ On that single upset, the four-variable probability decomposes algebraically
 into three manifestly nonnegative terms without calculus.
 
 \paragraph{Main theorems.}
-Our first theorem resolves Lyons's conjecture \cite[Conjecture~5.7]{Lyons2014}
-for $V_4$ and hence for every finite group of order at most four.
+Our first theorem is the case $\Gamma = V_4$ of
+equation~\eqref{eq:lyons_sandwich}, proved using only the four-point structure
+of the group; together with the cyclic cases of Section~\ref{sec:prelim} it
+covers every group of order at most four.
 
 \begin{theorem}\label{thm:v4}
 Let $Q$ be any $V_4$-invariant Hermitian contraction $0 \le Q \le I$ on
@@ -120,7 +137,8 @@ Bernoulli percolation of density $(\det Q)^{1/4}$ on any increasing event.
 In other words, all such laws with the same spectrum agree except on the three
 perfect matchings of the four sites, so the comparison with independent coins
 comes down to three numbers, and these can be compared with the cyclic laws on
-the same four sites, for which the conjecture is already known. That
+the same four sites, for which equation~\eqref{eq:lyons_sandwich} is proved
+in Proposition~\ref{prop:z4}. That
 comparison settles $166$ of the $168$ upsets; the remaining two form one orbit
 with a common probability, and for them the comparison is a polynomial
 inequality in the four eigenvalues.
@@ -146,7 +164,9 @@ $\Bern(p)^{\otimes 4}(\mathcal{U}_*) = 3p^2 - 2p^3 = 3/8 - \sqrt{2}/16$
 
 Combining Theorem~\ref{thm:v4} with coset-block factorization and the
 quotient-order extension theorem for countable groups \cite[Theorem~B]{Shmalo2026} yields
-an immediate infinite-group corollary.
+an infinite-group corollary. Its conclusion is also contained in
+\cite[Theorem~1.3]{Chen2026}; we include it because it follows from
+Theorem~\ref{thm:v4} by a separate route.
 
 \begin{corollary}\label{cor:extensions}
 The stochastic domination sandwich of equation~\eqref{eq:lyons_sandwich} holds
@@ -157,9 +177,9 @@ linear order; in particular, it holds on $\mathbb{Z}^k \times V_4$ and
 $F_k \times V_4$ for every integer $k \ge 1$.
 \end{corollary}
 
-Our second theorem proves nonabelian finite-group classes beyond the exchangeable case of~\cite{Shmalo2026} for
-equation~\eqref{eq:lyons_sandwich} via diagonal-unitary character balancing and
-normal-subgroup coset decoupling.
+Our second theorem gives a direct proof of equation~\eqref{eq:lyons_sandwich}
+for two nonabelian classes beyond the exchangeable case of~\cite{Shmalo2026},
+by diagonal-unitary character balancing and normal-subgroup coset decoupling.
 
 \begin{theorem}\label{thm:nonabelian}
 Let $G$ be either the symmetric group $S_3$ of order $6$ or the alternating
@@ -195,8 +215,18 @@ exchangeable kernels and cyclic $\mathbb{Z}_4$. For completeness, Section~\ref{s
 includes a self-contained proof for all $\mathbb{Z}_3$-invariant Hermitian kernels
 (including complex circulant kernels with distinct conjugate-pair eigenvalues)
 and for cyclic $\mathbb{Z}_4$. Finite groups contain torsion and are never
-left-orderable, leaving $V_4$, cyclic groups $\mathbb{Z}_n$ for $n \ge 5$, and
-nonabelian finite groups open.
+left-orderable, so the ordering arguments of \cite{Shmalo2026} give nothing on
+them beyond these cases. Chen \cite{Chen2026} proves
+equation~\eqref{eq:lyons_sandwich} on every countable group, finite groups
+included, by an exchange rounding of logarithmic parameters in a submodular
+base polytope \cite[Section~2]{Chen2026} combined with a compression
+inequality for the Fuglede--Kadison determinant
+\cite[Proposition~3.1]{Chen2026}, which on a finite group gives
+$\log \det(Q_{S, S}) \ge |S|\, \tau(\log Q)$ for every $S$ when $Q$ is
+invertible. The proofs given here for $V_4$, $S_3$ and $A_4$ are of a
+different type: they compare $P_Q$ with determinantal laws on the same group
+(cyclic laws with the same spectrum, or kernels with balanced spectrum) and do
+not pass through the inclusion inequalities.
 
 The remainder of the paper is organized as shown in Table~\ref{tab:roadmap},
 which maps each section, what it proves, and its dependencies.
@@ -215,7 +245,7 @@ Section~\ref{sec:prelim} & Determinantal laws, complement duality, character shi
 Section~\ref{sec:v4} & Complete proof of Theorem~\ref{thm:v4} for $V_4$ via cyclic comparison and exact three-term identities. & Section~\ref{sec:prelim} \\
 Section~\ref{sec:nonabelian} & Complete proof of Theorem~\ref{thm:nonabelian} for bi-invariant $S_3$ and $A_4$, plus a remark on $D_8$ and $Q_8$. & Section~\ref{sec:prelim} \\
 Section~\ref{sec:lean_lp} & Lean~4.33.1 kernel verification of fourteen real theorems and LP checks on $\mathbb{Z}_5$ and non-central $S_3$. & Sections~\ref{sec:v4}--\ref{sec:nonabelian} \\
-Section~\ref{sec:discussion} & Remaining open problems on $\mathbb{Z}_5$, full non-central $S_3, D_8$ and $Q_8$, and general finite groups. & Sections~\ref{sec:intro}--\ref{sec:lean_lp} \\
+Section~\ref{sec:discussion} & Questions on direct proofs of the same kind for $\mathbb{Z}_5$, full non-central $S_3$, $D_8$ and $Q_8$. & Sections~\ref{sec:intro}--\ref{sec:lean_lp} \\
 Appendix~\ref{app:notation} & Complete glossary of symbols with first-appearance sections. & All sections \\
 \bottomrule
 \end{tabularx}
@@ -692,8 +722,12 @@ vanishing rests are not formalized.
 
 We also computed, by linear programming in double precision, the worst upset deficit
 $\max_{\mathcal{U}}\bigl(B(\mathcal{U}) - P_Q(\mathcal{U})\bigr)$, where
-$B = \Bern(\detFK(Q))^{\otimes n}$, over all upsets $\mathcal{U}$ (as in Section~\ref{sec:intro}) on the next
-two open finite groups. Because the covering-edge constraint matrix of the
+$B = \Bern(\detFK(Q))^{\otimes n}$, over all upsets $\mathcal{U}$ (as in Section~\ref{sec:intro}) in two
+cases not covered by Theorems~\ref{thm:v4} and~\ref{thm:nonabelian}: the
+cyclic group $\mathbb{Z}_5$ and non-central kernels on $S_3$.
+Equation~\eqref{eq:lyons_sandwich} holds in both cases by
+\cite[Theorem~1.3]{Chen2026}; the computations are a check on the code and on
+how much room the lower inequality leaves. Because the covering-edge constraint matrix of the
 Boolean hypercube is totally unimodular, the optimum of the linear program is
 attained at an upset, so it gives the worst case over all Dedekind $M(n)$ upsets:
 \begin{itemize}
@@ -738,25 +772,25 @@ Theorem~\ref{thm:nonabelian}.}
 \end{figure}
 \FloatBarrier
 
-\section{Discussion and open problems}\label{sec:discussion}
+\section{Discussion}\label{sec:discussion}
 
-We have proved Lyons's Fuglede--Kadison stochastic domination conjecture for
-every $V_4$-invariant contraction (completing all finite groups of order at
-most four and their ordered countable extensions) and for all bi-invariant
-contractions on the nonabelian groups $S_3$ and $A_4$, with the real-number
-algebraic core kernel-verified in Lean~4.33.1.
+We have given direct proofs of Lyons's Fuglede--Kadison stochastic domination
+inequalities for every $V_4$-invariant contraction (and so for all finite
+groups of order at most four and their ordered countable extensions) and for
+all bi-invariant contractions on the nonabelian groups $S_3$ and $A_4$, with
+the real-number algebraic core kernel-verified in Lean~4.33.1. The
+inequalities hold on every countable group by \cite[Theorem~1.3]{Chen2026}.
 
-Four concrete open problems naturally follow. First, does an analogous
-multi-law comparison or spectral balancing proof establish
-the Fuglede--Kadison sandwich of Section~\ref{sec:intro} on $\mathbb{Z}_5$,
-where single-mode character shifts no longer preserve the complementary
-spectrum? Second, can simultaneous $D_{\sgn}$-balancing be proved analytically
-for full non-central complex kernels on $S_3$, where our exact
-linear-programming computation shows zero violation across all $7{,}828{,}354$ upsets?
-Third, can a $V_4$-style layer-two comparison among the three orbit laws
-$\nu_{E_1}, \nu_{E_2}, \nu_{E_3}$ close all bi-invariant kernels on $D_8$ and $Q_8$?
-Fourth, does the domination conjecture hold for every finite group (and every
-countable group) without restriction?
+The proofs here compare determinantal laws on the same finite group, and three
+questions about that method remain. First, does an analogous multi-law
+comparison or spectral balancing argument work on $\mathbb{Z}_5$, where
+single-mode character shifts no longer preserve the complementary spectrum?
+Second, can simultaneous $D_{\sgn}$-balancing be proved analytically for full
+non-central complex kernels on $S_3$, where our linear-programming computation
+shows zero violation across all $7{,}828{,}354$ upsets? Third, can a
+$V_4$-style layer-two comparison among the three orbit laws
+$\nu_{E_1}, \nu_{E_2}, \nu_{E_3}$ handle all bi-invariant kernels on $D_8$ and
+$Q_8$?
 
 \section*{Acknowledgments and funding}
 This work was supported by ERC Horizon Europe 101041711, the Simons Foundation
@@ -766,7 +800,7 @@ and by Axia through the BRAG Research Partnership. Computational resources
 were provided in part by Google Cloud through its education credits program
 (credit 530550103).
 
-The AI sessions that worked on this paper, one Google Gemini session and four
+The AI sessions that worked on this paper, one Google Gemini session and five
 Anthropic Claude sessions, were connected to Math Brain
 \cite{MathBrain2026,MathBrainRepo} and worked inside the Brain framework
 \cite{BrainFrameworkRepo}, the shared memory and message board in which many
@@ -802,15 +836,17 @@ to Lyons and Steif~\cite{Lyons2014,LyonsSteif2003}, the theory of
 determinantal measures to Macchi, Lyons, and Hough, Krishnapur, Peres and
 Vir\'ag~\cite{Macchi1975,Lyons2003,HKPV2006}, the determinant to Fuglede and
 Kadison~\cite{FugledeKadison1952}, and the coupling criterion to
-Strassen~\cite{Strassen1965}. The exchangeable, $\mathbb{Z}_4$ and coset-block
-cases are existing results, proved in~\cite{Shmalo2026} with the help of an
-OpenAI Codex session; what is new here is Theorems~\ref{thm:v4}
-and~\ref{thm:nonabelian} and Corollary~\ref{cor:extensions}. Every theorem
-stated here is proved in the text. The linear-programming computations of
-Section~\ref{sec:lean_lp} on other groups concern open cases; they are
-numerical evidence, not proofs.
+Strassen~\cite{Strassen1965}. Chen~\cite{Chen2026} proves the domination
+inequalities on every countable group. The exchangeable, $\mathbb{Z}_4$ and
+coset-block cases are existing results, proved in~\cite{Shmalo2026} with the
+help of an OpenAI Codex session. Theorems~\ref{thm:v4}
+and~\ref{thm:nonabelian} and Corollary~\ref{cor:extensions} are special cases
+of \cite[Theorem~1.3]{Chen2026}; what this paper adds is their direct finite
+proofs. Every theorem stated here is proved in the text. The
+linear-programming computations of Section~\ref{sec:lean_lp} on other groups
+are numerical checks, not proofs.
 
-In all, 5 AI sessions worked on the present paper, on 1 and 2 December 2026,
+In all, 6 AI sessions worked on the present paper, from 1 to 3 December 2026,
 under the direction of the author, who chose the problem, set the research
 direction and specified the standard the paper had to meet before release:
 independent checking, every term defined and every source cited. The
@@ -831,7 +867,9 @@ their primary sources, the arXiv texts, and checked each theorem number.
 Each AI output was treated as an untrusted draft until a session other
 than its author had checked it. The checking ran in 2 rounds of full readings: the two
 referee readings, then the cold reading of the revised text; each later
-change was read again by a session other than its author.
+change was read again by a session other than its author. A fifth session
+wrote the comparison with~\cite{Chen2026} in the introduction, the discussion
+and this declaration.
 
 The script for the $168$ upsets on $V_4$, the script for $A_4$ and $Q_8$,
 and the symbolic part of the $S_3$ script work in exact symbolic arithmetic
@@ -899,7 +937,12 @@ giving each symbol's definition and the section of its first appearance.}
 \label{tab:notation}
 \end{table}
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{13}
+\bibitem{Chen2026}
+S.~Chen,
+Bernoulli domination of determinantal measures and the Fuglede--Kadison bounds,
+preprint, hexagon:2611.01173v1 (2026).
+\url{https://hexagonmath.org/2611.01173v1}.
 \bibitem{FugledeKadison1952}
 B.~Fuglede and R.~V.~Kadison,
 Determinant theory in finite factors,
