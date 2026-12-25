@@ -1,5 +1,7 @@
 # Fuglede-Kadison stochastic domination on the Klein four-group and for bi-invariant kernels on S3 and A4
 
+Zenodo: [doi:10.5281/zenodo.24738468](https://doi.org/10.5281/zenodo.24738468) (all versions).
+
 Yitzchak Shmalo
 
 ## Abstract
