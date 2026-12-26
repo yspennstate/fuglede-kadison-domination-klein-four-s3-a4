@@ -10,7 +10,7 @@ Lyons conjectured that every invariant determinantal measure on a countable grou
 
 ## Contents
 
-- `main.tex`, `main.pdf`: the paper (21 pages).
+- `main.tex`, [`main.pdf`](main.pdf): the paper (21 pages).
 - `fig1_klein_four_ustar_descent.pdf`, `fig2_nonabelian_s3_a4.pdf`: the two figures.
 - `v4_s3_a4_fk_domination.lean`: Lean 4.33.1 (Mathlib) checks of fourteen algebraic identities and inequalities, thirteen of them used in the proofs.
 - `scripts/verify_v4_168_upsets.py`: symbolic check of the Klein four-group probabilities, the comparison with the cyclic laws, and all 168 upsets of {0,1}^4.
